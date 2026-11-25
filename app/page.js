@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroSlider from "./hero-slider";
 import { PackageLink } from "./callback-form";
 import { CallbackSection, Faq, Icon, SiteFooter, SiteHeader } from "./site-sections";
 import { estimatedTotal, formatPrice, mediaBudget, packages, projectServices } from "../lib/packages";
@@ -103,16 +103,7 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-visual">
-              <div className="hero-photo">
-                <Image
-                  src="/yerel-isletme-telefon.webp"
-                  alt="Mahalledeki dükkânının girişinde telefona cevap veren işletme sahibi"
-                  fill
-                  priority
-                  unoptimized
-                  sizes="(max-width: 760px) 100vw, 45vw"
-                />
-              </div>
+              <HeroSlider />
               <div className="call-preview">
                 <span className="call-icon"><Icon name="phone" size={21} /></span>
                 <div><strong>Gelen arama</strong><small>Google reklamı · Örnek</small></div>

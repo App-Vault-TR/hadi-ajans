@@ -147,6 +147,34 @@ nav a:hover { color: var(--ink); background: var(--warm); }
   box-shadow: 0 28px 66px rgba(72, 36, 19, .17);
 }
 .hero-photo img { object-fit: cover; object-position: 58% 50%; }
+.hero-slide { opacity: 0; transition: opacity .8s ease-in-out; }
+.hero-slide[data-active="true"] { opacity: 1; }
+.hero-photo-controls {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  display: flex;
+  gap: .32rem;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.hero-photo:hover .hero-photo-controls,
+.hero-photo:focus-within .hero-photo-controls { opacity: 1; }
+.hero-photo-controls button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(25, 20, 17, .82);
+  color: white;
+}
+.hero-photo-controls button:hover { background: #191411; }
+@media (hover: none) {
+  .hero-photo-controls { opacity: 1; }
+}
 .call-preview {
   position: absolute;
   left: -1.35rem;
