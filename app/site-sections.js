@@ -1,0 +1,77 @@
+import Image from "next/image";
+
+export function Icon({ name, size = 22 }) {
+  const paths = {
+    phone: "M19 15.5v3a1.5 1.5 0 0 1-1.7 1.5A16 16 0 0 1 4 6.7 1.5 1.5 0 0 1 5.5 5h3A1.5 1.5 0 0 1 10 6.3l.4 2a1.5 1.5 0 0 1-.4 1.4l-1.3 1.2a12 12 0 0 0 4.4 4.4l1.2-1.3a1.5 1.5 0 0 1 1.4-.4l2 .4a1.5 1.5 0 0 1 1.3 1.5Z",
+    search: "M11 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm4.5-1.5L20 20",
+    monitor: "M4 5h16v11H4zM8 20h8m-4-4v4",
+    message: "M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.4-3a7.5 7.5 0 1 1 13.6-4.5Z",
+    arrow: "M6 18 18 6M8 6h10v10",
+  };
+
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={paths[name]} />
+    </svg>
+  );
+}
+
+function SiteLogo() {
+  return (
+    <Image
+      src="/hadi-ajans.svg"
+      alt="Hadi Ajans"
+      width={158}
+      height={31}
+      unoptimized
+    />
+  );
+}
+
+export function SiteHeader({ servicePage = false }) {
+  const homeLink = (hash) => servicePage ? `/${hash}` : hash;
+
+  return (
+    <>
+      <a className="skip-link" href="#icerik">İçeriğe geç</a>
+      <header className="site-header">
+        <div className="shell header-content">
+          <a href="/" className="brand"><SiteLogo /></a>
+          <nav aria-label="Ana menü">
+            <a href={homeLink("#fiyatlar")}>Fiyatlar</a>
+            <a href={homeLink("#nasil")}>Nasıl başlarım?</a>
+            <a href={homeLink("#ornek-panel")}>Örnek panel</a>
+          </nav>
+          <a className="button button-orange header-cta" href="#aranma">Beni arayın <Icon name="phone" size={17} /></a>
+        </div>
+      </header>
+
+    </>
+  );
+}
+
+export function SiteFooter({ servicePage = false }) {
+  return (
+    <footer className="shell footer">
+      <a href="/" className="brand"><SiteLogo /></a>
+      <a href={servicePage ? "/#fiyatlar" : "#fiyatlar"}>Fiyatlar</a>
+      <a href="#aranma">Beni arayın</a>
+    </footer>
+  );
+}
+
+export function Faq({ faqs }) {
+  return (
+    <section className="section shell faq">
+      <h2>Aklınıza takılanlar</h2>
+      <div>
+        {faqs.map(({ question, answer }) => (
+          <details key={question}>
+            <summary>{question}<span aria-hidden="true">+</span></summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}

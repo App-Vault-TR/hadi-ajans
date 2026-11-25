@@ -19,8 +19,8 @@ export function PackageLink({ interest, className, children }) {
   );
 }
 
-export function CallbackForm({ demo }) {
-  const [interest, setInterest] = useState("");
+export function CallbackForm({ demo, initialInterest = "" }) {
+  const [interest, setInterest] = useState(initialInterest);
   const [status, setStatus] = useState({ state: "idle", message: "" });
   const busy = status.state === "pending";
 
@@ -54,8 +54,17 @@ export function CallbackForm({ demo }) {
         return;
       }
 
+      if (result.demo === false) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "generate_lead",
+          lead_service: fields.interest || "undecided",
+          landing_path: window.location.pathname,
+        });
+      }
+
       form.reset();
-      setInterest("");
+      setInterest(initialInterest);
       setStatus({
         state: "success",
         message: result.demo

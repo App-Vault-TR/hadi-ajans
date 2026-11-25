@@ -45,6 +45,14 @@ section[id] { scroll-margin-top: 6rem; }
   transform: translateY(-180%);
 }
 .skip-link:focus { transform: none; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .site-header {
   position: sticky;
@@ -156,7 +164,7 @@ nav a:hover { color: var(--ink); background: var(--warm); }
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.call-icon, .platform-icon, .website-icon, .contact-icon {
+.call-icon, .platform-icon, .contact-icon {
   display: inline-grid;
   place-items: center;
   flex: none;
@@ -205,6 +213,33 @@ nav a:hover { color: var(--ink); background: var(--warm); }
 .price-card dt { color: var(--muted); }
 .price-card dd { font-weight: 800; white-space: nowrap; }
 .package-cta { font-size: .94rem; }
+.price-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+.price-actions .text-link { white-space: normal; font-size: .88rem; }
+.additional-services { margin-top: 2.75rem; }
+.additional-services h3 { font-size: clamp(1.45rem, 3vw, 2rem); }
+.additional-services ul { margin: .8rem 0 0; padding: 0; list-style: none; }
+.additional-services li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, .27fr) auto;
+  align-items: center;
+  gap: .4rem 1.3rem;
+  padding: 1.02rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.additional-services li:first-child { border-top: 1px solid var(--line); }
+.additional-services p, .service-quote small { color: var(--muted); }
+.additional-services p { margin-top: .22rem; font-size: .92rem; }
+.service-name { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+.service-name:hover { color: var(--orange-text); }
+.service-quote small { display: block; margin-top: .15rem; }
+.service-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.service-hero .hero-copy p { max-width: 34rem; }
+.service-price .price-total { margin-top: 0; padding-top: .45rem; }
+.service-price dl { margin-bottom: 0; }
+.service-details h2 { margin-bottom: 1.6rem; }
+.service-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.service-detail-grid article { padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--line); border-radius: 1.35rem; }
+.service-detail-grid p { margin-top: .5rem; color: var(--muted); }
 
 .steps-section { background: linear-gradient(135deg, #fff7f1, #fffdfa 75%); }
 .step-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; padding: 0; margin: 0; list-style: none; counter-reset: steps; }
@@ -251,12 +286,6 @@ nav a:hover { color: var(--ink); background: var(--warm); }
 .sample-metrics dt svg { flex: none; color: #ffab88; }
 .sample-metrics dd { margin-top: .25rem; font-size: clamp(1.35rem, 2.6vw, 2.08rem); font-weight: 800; line-height: 1.05; letter-spacing: -.058em; white-space: nowrap; }
 .sample-metrics > div:first-child dd { margin: 0; color: #ffd2bc; }
-
-.website-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.25rem; padding: clamp(1.1rem, 3vw, 1.75rem); background: linear-gradient(120deg, #fff1e7, #fffcf9 74%); border: 1px solid #f5e6dc; border-radius: 1.45rem; }
-.website-icon { width: 57px; height: 57px; background: #ffddc9; }
-.website-card h2 { font-size: clamp(1.62rem, 3vw, 2.14rem); letter-spacing: -.055em; }
-.website-card p { margin-top: .36rem; color: var(--muted); }
-.website-card .button { font-size: .93rem; }
 
 .faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem; }
 details { border-bottom: 1px solid var(--line); }
@@ -330,10 +359,9 @@ details p { padding: 0 2rem 1rem 0; color: var(--muted); }
   .step-grid li:not(:last-child)::after { top: 47px; bottom: -.9rem; left: 19px; right: auto; height: auto; width: 1px; }
   .panel-section, .faq, .contact-grid { gap: 1.2rem; }
   .panel-sample { border-radius: 1.3rem; }
-  .website-card { grid-template-columns: auto 1fr; }
-  .website-card .button { grid-column: 1 / -1; justify-self: start; }
-  .website-icon { width: 46px; height: 46px; }
-  .website-icon svg { width: 24px; }
+  .service-hero, .service-detail-grid { grid-template-columns: 1fr; }
+  .additional-services li { grid-template-columns: minmax(0, 1fr) auto; }
+  .additional-services li > div:first-child { grid-column: 1 / -1; }
   .contact-grid { border-radius: 1.35rem; }
   .footer { min-height: 76px; gap: .8rem; }
   .footer .brand img { width: 118px; height: auto; }

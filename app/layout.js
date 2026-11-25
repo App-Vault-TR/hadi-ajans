@@ -1,11 +1,11 @@
 import "@fontsource-variable/manrope";
 import "./globals.css";
 
+import { isIndexable, siteUrl } from "../lib/seo";
+
 export const metadata = {
-  title: "Hadi Ajans | Telefonunuz çalsın. İş gelsin.",
-  description:
-    "Küçük işletmeler için Google, Instagram ve Facebook reklamları. Aylık fiyatı görün, telefonunuzu bırakın, sizi arayalım.",
-  robots: { index: false, follow: false },
+  ...(siteUrl && { metadataBase: new URL(siteUrl) }),
+  robots: { index: isIndexable, follow: isIndexable },
 };
 
 export default function RootLayout({ children }) {
