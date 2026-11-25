@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="601" height="117" viewBox="-6 -6 601 117" role="img" aria-labelledby="title description">
+  <title id="title">Hadi Ajans</title>
+  <desc id="description">Reklam panosu içinde iki seçenek ve turuncuyla gösterilen onaylı adım.</desc>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M 23,0 H 146 V 86 H 128 V 101 H 112 V 86 H 34 V 101 H 18 V 86 H 0 V 23 Z M 10,41 H 50 V 22 H 85 V 29 H 58 V 62 H 86 V 57 H 133 V 74 H 86 V 69 H 50 V 49 H 10 Z"/>
+  <path fill="#F55A1B" fill-rule="evenodd" d="M 84,10 H 136 V 39 H 84 Z"/>
+  <path transform="translate(166 13)" fill="#FFFFFF" fill-rule="evenodd" d="M 0,0 H 15 V 26 C 19,22 24,20 30,20 C 41,20 47,27 47,39 V 70 H 32 V 42 C 32,36 29,33 24,33 C 18,33 15,37 15,43 V 70 H 0 Z"/>
+  <path transform="translate(217 31)" fill="#FFFFFF" fill-rule="evenodd" d="M 37,6 L 41,1 H 52 V 51 H 37 V 47 C 33,51 29,53 22,53 C 9,53 0,42 0,27 C 0,12 9,0 22,0 C 29,0 34,2 37,6 Z M 16,27 C 16,34 20,39 27,39 C 34,39 38,34 38,27 C 38,19 34,14 27,14 C 20,14 16,19 16,27 Z"/>
+  <path transform="translate(272 13)" fill="#FFFFFF" fill-rule="evenodd" d="M 36,25 V 0 H 52 V 70 H 36 V 66 C 33,70 28,72 22,72 C 9,72 0,61 0,46 C 0,31 9,19 22,19 C 28,19 33,21 36,25 Z M 16,46 C 16,53 20,58 27,58 C 33,58 37,53 37,46 C 37,38 33,33 27,33 C 20,33 16,38 16,46 Z"/>
+  <path transform="translate(329 13)" fill="#FFFFFF" fill-rule="evenodd" d="M 0,19 H 15 V 70 H 0 Z M 7.5,-1 C 12.5,-1 16,2.5 16,7 C 16,11.5 12.5,15 7.5,15 C 2.5,15 -1,11.5 -1,7 C -1,2.5 2.5,-1 7.5,-1 Z"/>
+  <path transform="translate(363 31)" fill="#FFFFFF" fill-rule="evenodd" d="M 37,6 L 41,1 H 52 V 51 H 37 V 47 C 33,51 29,53 22,53 C 9,53 0,42 0,27 C 0,12 9,0 22,0 C 29,0 34,2 37,6 Z M 16,27 C 16,34 20,39 27,39 C 34,39 38,34 38,27 C 38,19 34,14 27,14 C 20,14 16,19 16,27 Z"/>
+  <path transform="translate(415 13)" fill="#FFFFFF" fill-rule="evenodd" d="M 5,19 H 20 V 70 C 20,84 13,91 1,91 C -2,91 -6,90 -8,89 L -6,76 C -4,77 -3,77 0,77 C 3,77 5,75 5,71 Z M 12.5,-1 C 17.5,-1 21,2.5 21,7 C 21,11.5 17.5,15 12.5,15 C 7.5,15 4,11.5 4,7 C 4,2.5 7.5,-1 12.5,-1 Z"/>
+  <path transform="translate(440 31)" fill="#FFFFFF" fill-rule="evenodd" d="M 37,6 L 41,1 H 52 V 51 H 37 V 47 C 33,51 29,53 22,53 C 9,53 0,42 0,27 C 0,12 9,0 22,0 C 29,0 34,2 37,6 Z M 16,27 C 16,34 20,39 27,39 C 34,39 38,34 38,27 C 38,19 34,14 27,14 C 20,14 16,19 16,27 Z"/>
+  <path transform="translate(496 31)" fill="#FFFFFF" fill-rule="evenodd" d="M 0,1 H 15 V 6 C 19,2 23,0 30,0 C 42,0 49,9 49,21 V 51 H 33 V 24 C 33,18 30,14 25,14 C 20,14 16,18 16,25 V 51 H 0 Z"/>
+  <path transform="translate(548 31)" fill="#FFFFFF" fill-rule="evenodd" d="M 40,8 L 33,18 C 28,14 24,12 19,12 C 16,12 14,13 14,15 C 14,17 16,18 23,20 C 35,23 41,28 41,36 C 41,47 33,53 21,53 C 12,53 5,50 0,46 L 7,35 C 11,39 17,41 22,41 C 25,41 27,40 27,38 C 27,36 24,35 17,33 C 6,30 0,25 0,17 C 0,7 8,0 20,0 C 29,0 35,3 40,8 Z"/>
+</svg>
