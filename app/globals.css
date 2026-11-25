@@ -69,7 +69,7 @@ nav a:hover, .footer a:hover { color: var(--orange); }
 .hero-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: stretch; gap: 2.8rem; padding-block: 3.35rem 3.5rem; }
 .hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: .55rem 1.15rem; }
 .hero h1 { font-size: clamp(3.4rem, 6.65vw, 6.25rem); letter-spacing: -.079em; line-height: .93; }
-.hero h1 span { color: var(--orange); }
+.hero h1 span { display: block; margin-top: .13em; color: var(--orange); }
 .hero-copy p { max-width: 23rem; margin: 1.55rem 0 1.8rem; color: #eceae8; font-size: 1.12rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
 .text-link { display: inline-flex; align-items: center; gap: .32rem; font-weight: 700; white-space: nowrap; padding-block: .45rem; }

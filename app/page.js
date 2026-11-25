@@ -96,7 +96,7 @@ export default function Home() {
         <section className="hero">
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <h1>Telefonunuz<br /> çalsın.<br /> <span>İş gelsin.</span></h1>
+              <h1>Telefonunuz<br /> çalsın. <span>İş gelsin.</span></h1>
               <p>Google ve Instagram reklamlarınızı biz kurup takip edelim. Müşteriler sizi arasın, WhatsApp’tan yazsın.</p>
               <div className="hero-actions">
                 <a href="#aranma" className="button button-orange">Beni arayın <Icon name="phone" size={19} /></a>
