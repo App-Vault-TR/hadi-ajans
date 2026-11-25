@@ -38,10 +38,10 @@ function Icon({ name, size = 22 }) {
   );
 }
 
-function SiteLogo({ dark = false }) {
+function SiteLogo() {
   return (
     <Image
-      src={dark ? "/hadi-ajans-white.svg" : "/hadi-ajans.svg"}
+      src="/hadi-ajans.svg"
       alt="Hadi Ajans"
       width={158}
       height={31}
@@ -67,7 +67,7 @@ function PriceCard({ plan }) {
         <div><dt>Hadi Ajans yönetim ücreti</dt><dd>{plan.fee}</dd></div>
         <div><dt>Önerilen reklam bütçesi</dt><dd>5.000–6.000 TL</dd></div>
       </dl>
-      <PackageLink interest={plan.id} className="button button-outline">
+      <PackageLink interest={plan.id} className="button button-outline package-cta">
         Bu paket için beni arayın <Icon name="arrow" size={17} />
       </PackageLink>
     </article>
@@ -82,7 +82,7 @@ export default function Home() {
       <a className="skip-link" href="#icerik">İçeriğe geç</a>
       <header className="site-header">
         <div className="shell header-content">
-          <a href="/" className="brand"><SiteLogo dark /></a>
+          <a href="/" className="brand"><SiteLogo /></a>
           <nav aria-label="Ana menü">
             <a href="#fiyatlar">Fiyatlar</a>
             <a href="#nasil">Nasıl başlarım?</a>
@@ -96,7 +96,7 @@ export default function Home() {
         <section className="hero">
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <h1>Telefonunuz<br /> çalsın. <span>İş gelsin.</span></h1>
+              <h1><span>Telefonunuz çalsın.</span> <em>İş gelsin.</em></h1>
               <p>Google ve Instagram reklamlarınızı biz kurup takip edelim. Müşteriler sizi arasın, WhatsApp’tan yazsın.</p>
               <div className="hero-actions">
                 <a href="#aranma" className="button button-orange">Beni arayın <Icon name="phone" size={19} /></a>
@@ -104,14 +104,20 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-visual">
-              <Image
-                src="/usta-telefon.webp"
-                alt="Atölyesinde gelen aramayı cevaplayan bir oto tamircisi"
-                fill
-                priority
-                unoptimized
-                sizes="(max-width: 760px) 100vw, 55vw"
-              />
+              <div className="hero-photo">
+                <Image
+                  src="/usta-telefon.webp"
+                  alt="Atölyesinde gelen aramayı cevaplayan bir oto tamircisi"
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(max-width: 760px) 100vw, 45vw"
+                />
+              </div>
+              <div className="call-preview">
+                <span className="call-icon"><Icon name="phone" size={21} /></span>
+                <div><strong>Gelen arama</strong><small>Google reklamı · Örnek</small></div>
+              </div>
             </div>
           </div>
         </section>
@@ -158,8 +164,8 @@ export default function Home() {
             </div>
             <dl className="sample-metrics">
               <div><dt>Reklam harcaması</dt><dd>5.240 TL</dd></div>
-              <div><dt>Telefon tıklamaları</dt><dd>18</dd></div>
-              <div><dt>Mesaj talepleri</dt><dd>7</dd></div>
+              <div><dt><Icon name="phone" size={16} /> Telefon tıklamaları</dt><dd>18</dd></div>
+              <div><dt><Icon name="message" size={16} /> Mesaj talepleri</dt><dd>7</dd></div>
             </dl>
           </article>
         </section>
@@ -189,9 +195,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="contact" id="aranma">
-          <div className="shell section contact-grid">
-            <div>
+        <section className="shell contact" id="aranma">
+          <div className="contact-grid">
+            <div className="contact-copy">
+              <span className="contact-icon"><Icon name="phone" size={24} /></span>
               <h2>Sizi arayalım.</h2>
               <p>Telefonunuzu bırakın. Hangi işi daha çok almak istediğinizi ve size uygun reklamı konuşalım.</p>
             </div>

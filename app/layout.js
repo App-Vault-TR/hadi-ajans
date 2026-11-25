@@ -1,3 +1,4 @@
+import "@fontsource-variable/manrope";
 import "./globals.css";
 
 export const metadata = {
