@@ -7,7 +7,7 @@ import { pageMetadata, siteUrl } from "../lib/seo";
 
 export const metadata = pageMetadata({
   title: "Küçük İşletmeler İçin Google ve Meta Reklam Ajansı | Hadi Ajans",
-  description: "Servis, atölye ve küçük işletmeler için Google Ads, Instagram ve Facebook reklam yönetimi. Yönetim ücretlerini ve örnek reklam bütçelerini inceleyin.",
+  description: "Kuaförler, kahvehaneler, butik mağazalar ve diğer küçük işletmeler için Google, Instagram ve Facebook reklam yönetimi. Yönetim ücretlerini ve örnek reklam bütçelerini inceleyin.",
   path: "/",
 });
 
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     question: "Küçük işletmem için Google reklamı mı, Instagram reklamı mı?",
-    answer: "Müşterileriniz tamir, bakım veya montaj gibi bir hizmeti ihtiyaç anında arıyorsa Google Arama ile başlayabiliriz. Hizmetinizi görsellerle anlatabiliyor ve bölgenizde WhatsApp üzerinden mesaj almak istiyorsanız Instagram ve Facebook reklamlarını değerlendirebiliriz.",
+    answer: "Yakınında bir kuaför arayan kişiye Google Arama’da ulaşabiliriz. Bir butiğin yeni koleksiyonunu veya bir kahvehanenin ortamını görsellerle tanıtmak için Instagram ve Facebook’u değerlendirebiliriz.",
   },
   {
     question: "Kaç kişi beni arar?",
@@ -87,9 +87,9 @@ export default function Home() {
             <div className="hero-copy">
               <h1><span>Telefonunuz çalsın.</span> <em>İş gelsin.</em></h1>
               <p>
-                Küçük işletmeler için <a href={`/${packages[0].slug}`}>Google reklamlarını</a> ve{" "}
-                <a href={`/${packages[1].slug}`}>Instagram ve Facebook reklamlarını</a> biz kuralım, her gün takip edelim.
-                Müşteriler sizi arasın, WhatsApp’tan yazsın.
+                Kuaför, kahvehane ve butik gibi küçük işletmeler için{" "}
+                <a href={`/${packages[0].slug}`}>Google reklamlarını</a> ve{" "}
+                <a href={`/${packages[1].slug}`}>Instagram ile Facebook reklamlarını</a> kuruyor, her gün takip ediyoruz.
               </p>
               <div className="hero-actions">
                 {contactAction && (
@@ -105,8 +105,8 @@ export default function Home() {
             <div className="hero-visual">
               <div className="hero-photo">
                 <Image
-                  src="/usta-telefon.webp"
-                  alt="Atölyesinde gelen aramayı cevaplayan bir oto tamircisi"
+                  src="/yerel-isletme-telefon.webp"
+                  alt="Mahalledeki dükkânının girişinde telefona cevap veren işletme sahibi"
                   fill
                   priority
                   unoptimized
@@ -123,7 +123,7 @@ export default function Home() {
 
         <section className="example-band" aria-label="Reklamdan aramaya örnek">
           <div className="shell example-grid">
-            <div><Icon name="search" /><p>Bornova’da biri <strong>“şanzıman tamiri”</strong> arıyor.</p></div>
+            <div><Icon name="search" /><p>Bir müşteri <strong>“yakınımdaki kuaför”</strong> arıyor.</p></div>
             <div><Icon name="monitor" /><p>Google’da <strong>reklamınızı görüyor.</strong></p></div>
             <div><Icon name="phone" /><p>Telefon düğmesine basıp <strong>sizi arıyor.</strong></p></div>
           </div>
