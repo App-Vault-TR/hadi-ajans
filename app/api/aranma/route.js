@@ -1,4 +1,4 @@
-import { isLiveCallbackEnabled } from "../../../lib/callback-mode";
+import { callbackMode } from "../../../lib/callback-mode";
 import { interestOptions } from "../../../lib/packages";
 
 const response = (message, status) => Response.json({ message }, { status });
@@ -22,6 +22,10 @@ function normalizePhone(value) {
 }
 
 export async function POST(request) {
+  if (callbackMode === "unavailable") {
+    return response("Aranma formu henüz açık değil.", 503);
+  }
+
   const origin = request.headers.get("origin");
   const requestOrigin = new URL(request.url);
   const host = request.headers.get("host");
@@ -54,32 +58,46 @@ export async function POST(request) {
   const business = cleanText(fields.business);
   const phone = normalizePhone(fields.phone);
   const interest = cleanText(fields.interest);
+  const service = interestOptions.find((option) => option.id === interest);
   if (
     name.length < 2 || name.length > 100 ||
     business.length < 2 || business.length > 100 ||
-    !phone || (interest && !interestOptions.some((option) => option.id === interest))
+    !phone || (interest && !service)
   ) {
     return response("Adınızı, işletmenizin adını ve geçerli bir telefon numarasını girin.", 422);
   }
 
-  if (!isLiveCallbackEnabled()) return Response.json({ demo: true });
+  if (callbackMode === "demo") return Response.json({ demo: true });
+
+  const text = [
+    "Hadi Ajans web sitesinden yeni aranma talebi",
+    "",
+    `Ad: ${name}`,
+    `İşletme: ${business}`,
+    `Telefon: ${phone}`,
+    `Hizmet: ${service?.name ?? "Henüz karar vermedi"}`,
+  ].join("\n");
 
   try {
-    const result = await fetch(new URL("/rest/v1/callback_requests", process.env.SUPABASE_URL), {
+    const result = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        apikey: process.env.SUPABASE_SECRET_KEY,
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
         "Content-Type": "application/json",
-        Prefer: "return=minimal",
       },
-      body: JSON.stringify({ name, business, phone, interest: interest || null }),
+      body: JSON.stringify({
+        from: process.env.CALLBACK_EMAIL_FROM,
+        to: [process.env.CALLBACK_EMAIL_TO],
+        subject: "Hadi Ajans | Yeni aranma talebi",
+        text,
+      }),
       signal: AbortSignal.timeout(8_000),
     });
 
     if (result.ok) return Response.json({ demo: false }, { status: 201 });
   } catch {
-    return response("Talep kaydedilemedi. Tekrar deneyin.", 503);
+    return response("Talep iletilemedi. Tekrar deneyin.", 503);
   }
 
-  return response("Talep kaydedilemedi. Tekrar deneyin.", 503);
+  return response("Talep iletilemedi. Tekrar deneyin.", 503);
 }

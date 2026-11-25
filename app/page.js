@@ -1,13 +1,13 @@
 import Image from "next/image";
-import { CallbackForm, PackageLink } from "./callback-form";
-import { Faq, Icon, SiteFooter, SiteHeader } from "./site-sections";
+import { PackageLink } from "./callback-form";
+import { CallbackSection, Faq, Icon, SiteFooter, SiteHeader } from "./site-sections";
 import { estimatedTotal, formatPrice, mediaBudget, packages, projectServices } from "../lib/packages";
-import { isLiveCallbackEnabled } from "../lib/callback-mode";
+import { contactAction, hasCallback } from "../lib/callback-mode";
 import { pageMetadata, siteUrl } from "../lib/seo";
 
 export const metadata = pageMetadata({
   title: "Küçük İşletmeler İçin Google ve Meta Reklam Ajansı | Hadi Ajans",
-  description: "Servis, atölye ve küçük işletmeler için Google Ads, Instagram ve Facebook reklam yönetimi. Ücretleri görün, telefon ve WhatsApp talepleri için görüşelim.",
+  description: "Servis, atölye ve küçük işletmeler için Google Ads, Instagram ve Facebook reklam yönetimi. Yönetim ücretlerini ve örnek reklam bütçelerini inceleyin.",
   path: "/",
 });
 
@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     question: "Kaç kişi beni arar?",
-    answer: "Arama sayısı yaptığınız işe, hizmet verdiğiniz bölgeye ve bütçeye göre değişir. Sizi aradığımızda hangi işi daha çok almak istediğinizi konuşuruz.",
+    answer: "Arama sayısı yaptığınız işe, hizmet verdiğiniz bölgeye ve bütçeye göre değişir. İlk görüşmede hangi işi daha çok almak istediğinizi konuşuruz.",
   },
   {
     question: "Reklamı takip etmeyi öğrenmem gerekiyor mu?",
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     question: "Web sitem yok. Yine de başlayabilir miyim?",
-    answer: "Sizi aradığımızda işinize uygun yolu konuşuruz. Web sitesi gerekiyorsa telefon ve WhatsApp düğmeleri olan bir site hazırlayabiliriz.",
+    answer: "İlk görüşmede işinize uygun yolu konuşuruz. Web sitesi gerekiyorsa telefon ve WhatsApp düğmeleri olan bir site hazırlayabiliriz.",
   },
 ];
 
@@ -60,9 +60,11 @@ function PriceCard({ plan }) {
         <div><dt>Önerilen reklam bütçesi</dt><dd>{mediaBudget}</dd></div>
       </dl>
       <div className="price-actions">
-        <PackageLink interest={plan.id} className="button button-outline package-cta">
-          Bu paket için beni arayın <Icon name="arrow" size={17} />
-        </PackageLink>
+        {hasCallback && (
+          <PackageLink interest={plan.id} className="button button-outline package-cta">
+            Bu paket için beni arayın <Icon name="arrow" size={17} />
+          </PackageLink>
+        )}
         <a href={`/${plan.slug}`} className="text-link">{plan.heading} <Icon name="arrow" size={15} /></a>
       </div>
     </article>
@@ -70,8 +72,6 @@ function PriceCard({ plan }) {
 }
 
 export default function Home() {
-  const demo = !isLiveCallbackEnabled();
-
   return (
     <>
       {organization && (
@@ -92,8 +92,14 @@ export default function Home() {
                 Müşteriler sizi arasın, WhatsApp’tan yazsın.
               </p>
               <div className="hero-actions">
-                <a href="#aranma" className="button button-orange">Beni arayın <Icon name="phone" size={19} /></a>
-                <a href="#fiyatlar" className="text-link">Fiyatları görün <Icon name="arrow" size={17} /></a>
+                {contactAction && (
+                  <a href={contactAction.href} className="button button-orange">
+                    {contactAction.label} <Icon name="phone" size={19} />
+                  </a>
+                )}
+                <a href="#fiyatlar" className={contactAction ? "text-link" : "button button-orange"}>
+                  Fiyatları görün <Icon name="arrow" size={17} />
+                </a>
               </div>
             </div>
             <div className="hero-visual">
@@ -145,9 +151,11 @@ export default function Home() {
                     {id === "website" && <small>Proje bedeli</small>}
                     {id === "social" && <small>Kapsamı görüşelim</small>}
                   </div>
-                  <PackageLink interest={id} className="text-link">
-                    <span className="visually-hidden">{name} için </span>Beni arayın <Icon name="arrow" size={15} />
-                  </PackageLink>
+                  {hasCallback && (
+                    <PackageLink interest={id} className="text-link">
+                      <span className="visually-hidden">{name} için </span>Beni arayın <Icon name="arrow" size={15} />
+                    </PackageLink>
+                  )}
                 </li>
               ))}
             </ul>
@@ -158,7 +166,7 @@ export default function Home() {
           <div className="shell section">
             <div className="section-heading"><h2>Nasıl başlarım?</h2></div>
             <ol className="step-grid">
-              <li><h3>Telefonunuzu bırakın.</h3><p>Sizi arayıp hangi işi daha çok almak istediğinizi soralım.</p></li>
+              <li><h3>Hedefinizi konuşalım.</h3><p>Hangi işi daha çok almak istediğinizi ve hizmet bölgenizi belirleyelim.</p></li>
               <li><h3>Reklamınızı kuralım.</h3><p>Birlikte bütçenizi belirleyelim. Reklamınızı hazırlayıp açalım.</p></li>
               <li><h3>Gelen işleri takip edin.</h3><p>Reklamınızı her gün kontrol edelim. Siz harcamayı ve gelen talepleri telefonunuzdan görün.</p></li>
             </ol>
@@ -186,16 +194,7 @@ export default function Home() {
 
         <Faq faqs={faqs} />
 
-        <section className="shell contact" id="aranma">
-          <div className="contact-grid">
-            <div className="contact-copy">
-              <span className="contact-icon"><Icon name="phone" size={24} /></span>
-              <h2>Sizi arayalım.</h2>
-              <p>Telefonunuzu bırakın. Hedefinizi ve işletmenize uygun hizmeti konuşalım.</p>
-            </div>
-            <CallbackForm demo={demo} />
-          </div>
-        </section>
+        <CallbackSection description="Telefonunuzu bırakın. Hedefinizi ve işletmenize uygun hizmeti konuşalım." />
       </main>
       <SiteFooter />
     </>

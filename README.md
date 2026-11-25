@@ -11,13 +11,13 @@ npm run dev
 
 ## Aranma talepleri
 
-Canlı form için Hadi Ajans’a ait Supabase projesine `supabase/migrations` altındaki migration uygulanır. Vercel'in Production ortamında `SUPABASE_URL`, sunucuya özel `SUPABASE_SECRET_KEY` ve `CALLBACK_MODE=live` tanımlanır. Preview dağıtımları test modunda kalır. Ek hizmet talepleri için tüm migration dosyaları sırasıyla uygulanmalıdır.
+Canlı aranma talepleri doğrudan e-posta iletilir. Vercel Production ortamında `RESEND_API_KEY`, doğrulanmış gönderici `CALLBACK_EMAIL_FROM` ve alıcı posta kutusu `CALLBACK_EMAIL_TO` birlikte tanımlandığında form açılır. Preview her zaman test modundadır. Doğrudan telefon bağlantısı için `CONTACT_PHONE` değerini uluslararası biçimde tanımlayın (ör. `+905550000000`). Ortam değişkeni eklendiğinde yeniden dağıtım gerekir.
 
 ## Arama ve reklam açılış sayfaları
 
-Google, Meta ve web sitesi açılış sayfaları ana sayfadaki hizmetlerden erişilebilir. Canlı form etkin olan Vercel Production dağıtımında robots.txt taramaya izin verir ve sitemap.xml kanonik adresleri listeler. Özel kanonik adres için Production ortamında `SITE_URL` tanımlanabilir. Aksi hâlde Vercel projesinin üretim alan adı kullanılır.
+Google, Meta ve web sitesi açılış sayfaları ana sayfadaki hizmetlerden erişilebilir. Vercel Production dağıtımında robots.txt taramaya izin verir ve sitemap.xml kanonik adresleri listeler. Özel kanonik adres için Production ortamında `SITE_URL` tanımlanabilir. Aksi hâlde Vercel projesinin üretim alan adı kullanılır.
 
-Canlı formun başarılı kayıt yanıtından sonra tarayıcı `dataLayer` dizisine `generate_lead` olayını ekler. Olay yalnızca hizmet kimliğini ve sayfa yolunu içerir. Google Ads, GA4 veya Meta etiketi kurulduğunda dönüşüm bu olaya bağlanabilir.
+Canlı formun başarılı e-posta yanıtından sonra tarayıcı `dataLayer` dizisine `generate_lead` olayını ekler. Olay yalnızca hizmet kimliğini ve sayfa yolunu içerir. Google Ads, GA4 veya Meta etiketi kurulduğunda dönüşüm bu olaya bağlanabilir.
 
 ## Sonraki adım
 

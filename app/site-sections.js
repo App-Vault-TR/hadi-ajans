@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { CallbackForm } from "./callback-form";
+import { callbackMode, contactAction, contactPhone, hasCallback } from "../lib/callback-mode";
 
 export function Icon({ name, size = 22 }) {
   const paths = {
@@ -30,6 +32,7 @@ function SiteLogo() {
 
 export function SiteHeader({ servicePage = false }) {
   const homeLink = (hash) => servicePage ? `/${hash}` : hash;
+  const primaryAction = contactAction ?? { href: homeLink("#fiyatlar"), label: "Fiyatları görün" };
 
   return (
     <>
@@ -42,7 +45,9 @@ export function SiteHeader({ servicePage = false }) {
             <a href={homeLink("#nasil")}>Nasıl başlarım?</a>
             <a href={homeLink("#ornek-panel")}>Örnek panel</a>
           </nav>
-          <a className="button button-orange header-cta" href="#aranma">Beni arayın <Icon name="phone" size={17} /></a>
+          <a className="button button-orange header-cta" href={primaryAction.href}>
+            {primaryAction.label} <Icon name={contactAction ? "phone" : "arrow"} size={17} />
+          </a>
         </div>
       </header>
 
@@ -55,9 +60,27 @@ export function SiteFooter({ servicePage = false }) {
     <footer className="shell footer">
       <a href="/" className="brand"><SiteLogo /></a>
       <a href={servicePage ? "/#fiyatlar" : "#fiyatlar"}>Fiyatlar</a>
-      <a href="#aranma">Beni arayın</a>
+      {contactAction && <a href={contactAction.href}>{contactAction.label}</a>}
       <a className="footer-credit" href="https://sellfmedia.com/">by sellfmedia.com</a>
     </footer>
+  );
+}
+
+export function CallbackSection({ interest, description }) {
+  if (!hasCallback) return null;
+
+  return (
+    <section className="shell contact" id="aranma">
+      <div className="contact-grid">
+        <div className="contact-copy">
+          <span className="contact-icon"><Icon name="phone" size={24} /></span>
+          <h2>Sizi arayalım.</h2>
+          <p>{description}</p>
+          {contactPhone && <p><a className="text-link" href={`tel:${contactPhone}`}>Bizi arayın · {contactPhone}</a></p>}
+        </div>
+        <CallbackForm demo={callbackMode === "demo"} initialInterest={interest} />
+      </div>
+    </section>
   );
 }
 

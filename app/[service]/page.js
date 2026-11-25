@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
-import { CallbackForm } from "../callback-form";
-import { Faq, Icon, SiteFooter, SiteHeader } from "../site-sections";
-import { isLiveCallbackEnabled } from "../../lib/callback-mode";
+import { CallbackSection, Faq, Icon, SiteFooter, SiteHeader } from "../site-sections";
+import { contactAction } from "../../lib/callback-mode";
 import { estimatedTotal, formatPrice, mediaBudget } from "../../lib/packages";
 import { pageMetadata } from "../../lib/seo";
 import { servicePages } from "../../lib/service-pages";
@@ -40,9 +39,13 @@ export default async function ServicePage({ params }) {
             <div className="hero-copy">
               <h1>{page.heading}</h1>
               <p>{page.intro}</p>
-              <div className="hero-actions">
-                <a href="#aranma" className="button button-orange">Beni arayın <Icon name="phone" size={19} /></a>
-              </div>
+              {contactAction && (
+                <div className="hero-actions">
+                  <a href={contactAction.href} className="button button-orange">
+                    {contactAction.label} <Icon name="phone" size={19} />
+                  </a>
+                </div>
+              )}
             </div>
             <article className="price-card service-price" aria-label="Hizmet fiyatı">
               <p>{isAdService ? "Yönetim ücreti" : "Tek sayfalık web sitesi kurulumu"}</p>
@@ -69,16 +72,7 @@ export default async function ServicePage({ params }) {
           </div>
         </section>
 
-        <section className="shell contact" id="aranma">
-          <div className="contact-grid">
-            <div className="contact-copy">
-              <span className="contact-icon"><Icon name="phone" size={24} /></span>
-              <h2>Sizi arayalım.</h2>
-              <p>Telefonunuzu bırakın. Bu hizmetin işletmenize nasıl uyacağını görüşelim.</p>
-            </div>
-            <CallbackForm demo={!isLiveCallbackEnabled()} initialInterest={page.id} />
-          </div>
-        </section>
+        <CallbackSection interest={page.id} description="Telefonunuzu bırakın. Bu hizmetin işletmenize nasıl uyacağını görüşelim." />
 
         <Faq faqs={page.faqs} />
       </main>
