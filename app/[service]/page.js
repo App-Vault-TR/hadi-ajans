@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { CallbackSection, Faq, Icon, SiteFooter, SiteHeader } from "../site-sections";
+import { CallbackSection, ContactButtons, Faq, SiteFooter, SiteHeader } from "../site-sections";
 import { contactAction } from "../../lib/callback-mode";
 import { estimatedTotal, formatPrice, mediaBudget } from "../../lib/packages";
 import { pageMetadata } from "../../lib/seo";
@@ -41,9 +41,7 @@ export default async function ServicePage({ params }) {
               <p>{page.intro}</p>
               {contactAction && (
                 <div className="hero-actions">
-                  <a href={contactAction.href} className="button button-orange">
-                    {contactAction.label} <Icon name="phone" size={19} />
-                  </a>
+                  <ContactButtons />
                 </div>
               )}
             </div>

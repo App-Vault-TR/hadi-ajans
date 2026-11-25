@@ -349,6 +349,7 @@ details p { padding: 0 2rem 1rem 0; color: var(--muted); }
 .footer { display: flex; gap: 1.25rem; align-items: center; min-height: 88px; font-size: .9rem; font-weight: 750; }
 .footer .brand { margin-right: auto; }
 .footer-credit { color: var(--muted); white-space: nowrap; }
+.footer-phone { white-space: nowrap; }
 .footer a:hover { color: var(--orange-text); }
 
 @media (max-width: 950px) {

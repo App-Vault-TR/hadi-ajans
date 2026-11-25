@@ -1,6 +1,6 @@
 import HeroSlider from "./hero-slider";
 import { PackageLink } from "./callback-form";
-import { CallbackSection, Faq, Icon, SiteFooter, SiteHeader } from "./site-sections";
+import { CallbackSection, ContactButtons, Faq, Icon, SiteFooter, SiteHeader } from "./site-sections";
 import { estimatedTotal, formatPrice, mediaBudget, packages, projectServices } from "../lib/packages";
 import { contactAction, hasCallback } from "../lib/callback-mode";
 import { pageMetadata, siteUrl } from "../lib/seo";
@@ -92,11 +92,7 @@ export default function Home() {
                 <a href={`/${packages[1].slug}`}>Instagram ile Facebook reklamlarını</a> kuruyor, her gün takip ediyoruz.
               </p>
               <div className="hero-actions">
-                {contactAction && (
-                  <a href={contactAction.href} className="button button-orange">
-                    {contactAction.label} <Icon name="phone" size={19} />
-                  </a>
-                )}
+                <ContactButtons />
                 <a href="#fiyatlar" className={contactAction ? "text-link" : "button button-orange"}>
                   Fiyatları görün <Icon name="arrow" size={17} />
                 </a>
