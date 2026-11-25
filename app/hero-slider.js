@@ -18,7 +18,7 @@ const photos = [
   },
 ];
 
-const slideDuration = 5500;
+const slideDuration = 2000;
 
 export default function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
