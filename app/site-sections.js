@@ -56,6 +56,7 @@ export function SiteFooter({ servicePage = false }) {
       <a href="/" className="brand"><SiteLogo /></a>
       <a href={servicePage ? "/#fiyatlar" : "#fiyatlar"}>Fiyatlar</a>
       <a href="#aranma">Beni arayın</a>
+      <a className="footer-credit" href="https://sellfmedia.com/">by sellfmedia.com</a>
     </footer>
   );
 }

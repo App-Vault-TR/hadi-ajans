@@ -17,6 +17,10 @@ const faqs = [
     answer: `Yönetim ücretimiz ve reklam bütçesi ayrı. Her kanal için örnek bütçe aylık ${mediaBudget}. Kendi bütçenizi hizmet bölgenize ve iş hedefinize göre birlikte belirleriz.`,
   },
   {
+    question: "Küçük işletmem için Google reklamı mı, Instagram reklamı mı?",
+    answer: "Müşterileriniz tamir, bakım veya montaj gibi bir hizmeti ihtiyaç anında arıyorsa Google Arama ile başlayabiliriz. Hizmetinizi görsellerle anlatabiliyor ve bölgenizde WhatsApp üzerinden mesaj almak istiyorsanız Instagram ve Facebook reklamlarını değerlendirebiliriz.",
+  },
+  {
     question: "Kaç kişi beni arar?",
     answer: "Arama sayısı yaptığınız işe, hizmet verdiğiniz bölgeye ve bütçeye göre değişir. Sizi aradığımızda hangi işi daha çok almak istediğinizi konuşuruz.",
   },
@@ -69,7 +73,11 @@ export default function Home() {
           <div className="shell hero-grid">
             <div className="hero-copy">
               <h1><span>Telefonunuz çalsın.</span> <em>İş gelsin.</em></h1>
-              <p>Küçük işletmeler için Google, Instagram ve Facebook reklamlarını biz kuralım, her gün takip edelim. Müşteriler sizi arasın, WhatsApp’tan yazsın.</p>
+              <p>
+                Küçük işletmeler için <a href={`/${packages[0].slug}`}>Google reklamlarını</a> ve{" "}
+                <a href={`/${packages[1].slug}`}>Instagram ve Facebook reklamlarını</a> biz kuralım, her gün takip edelim.
+                Müşteriler sizi arasın, WhatsApp’tan yazsın.
+              </p>
               <div className="hero-actions">
                 <a href="#aranma" className="button button-orange">Beni arayın <Icon name="phone" size={19} /></a>
                 <a href="#fiyatlar" className="text-link">Fiyatları görün <Icon name="arrow" size={17} /></a>
