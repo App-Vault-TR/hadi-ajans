@@ -3,13 +3,21 @@ import { CallbackForm, PackageLink } from "./callback-form";
 import { Faq, Icon, SiteFooter, SiteHeader } from "./site-sections";
 import { estimatedTotal, formatPrice, mediaBudget, packages, projectServices } from "../lib/packages";
 import { isLiveCallbackEnabled } from "../lib/callback-mode";
-import { pageMetadata } from "../lib/seo";
+import { pageMetadata, siteUrl } from "../lib/seo";
 
 export const metadata = pageMetadata({
   title: "Küçük İşletmeler İçin Google ve Meta Reklam Ajansı | Hadi Ajans",
   description: "Servis, atölye ve küçük işletmeler için Google Ads, Instagram ve Facebook reklam yönetimi. Ücretleri görün, telefon ve WhatsApp talepleri için görüşelim.",
   path: "/",
 });
+
+const organization = siteUrl && {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Hadi Ajans",
+  url: new URL("/", siteUrl).href,
+  logo: new URL("/hadi-ajans.svg", siteUrl).href,
+};
 
 const faqs = [
   {
@@ -66,6 +74,11 @@ export default function Home() {
 
   return (
     <>
+      {organization && (
+        <script type="application/ld+json">
+          {JSON.stringify(organization).replace(/</g, "\\u003c")}
+        </script>
+      )}
       <SiteHeader />
 
       <main id="icerik">
