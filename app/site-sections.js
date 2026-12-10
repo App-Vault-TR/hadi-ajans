@@ -30,7 +30,7 @@ function SiteLogo() {
   );
 }
 
-export function SiteHeader({ servicePage = false }) {
+export function SiteHeader({ servicePage = false, callbackHref = "#aranma" }) {
   const homeLink = (hash) => servicePage ? `/${hash}` : hash;
   const primaryAction = whatsappUrl
     ? { href: whatsappUrl, label: "WhatsApp", icon: "message" }
@@ -49,7 +49,7 @@ export function SiteHeader({ servicePage = false }) {
             <a href={homeLink("#nasil")}>Nasıl başlarım?</a>
             <a href={homeLink("#ornek-panel")}>Örnek panel</a>
           </nav>
-          <a className="button button-orange header-cta" href={primaryAction.href}>
+          <a className="button button-orange header-cta" href={primaryAction.href === "#aranma" ? callbackHref : primaryAction.href}>
             {primaryAction.label} <Icon name={primaryAction.icon} size={17} />
           </a>
         </div>
@@ -59,7 +59,7 @@ export function SiteHeader({ servicePage = false }) {
   );
 }
 
-export function SiteFooter({ servicePage = false }) {
+export function SiteFooter({ servicePage = false, callbackHref = "#aranma" }) {
   return (
     <footer className="shell footer">
       <a href="/" className="brand"><SiteLogo /></a>
@@ -68,8 +68,12 @@ export function SiteFooter({ servicePage = false }) {
         <a className="footer-phone" href={`tel:${contactPhone}`} aria-label={`Bizi arayın: ${contactPhoneLabel}`}>
           {contactPhoneLabel}
         </a>
-      ) : contactAction && <a href={contactAction.href}>{contactAction.label}</a>}
+      ) : contactAction && <a href={callbackHref}>{contactAction.label}</a>}
       {whatsappUrl && <a href={whatsappUrl}>WhatsApp’tan yazın</a>}
+      <nav className="footer-legal" aria-label="Yasal bilgiler">
+        <a href="/kullanim-kosullari">Kullanım Koşulları</a>
+        <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
+      </nav>
       <a className="footer-credit" href="https://sellfmedia.com/">by sellfmedia.com</a>
     </footer>
   );

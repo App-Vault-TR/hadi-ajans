@@ -4,6 +4,6 @@ import { isIndexable, siteUrl } from "../lib/seo";
 export default function sitemap() {
   if (!isIndexable) return [];
 
-  const paths = ["/", ...servicePages.map(({ slug }) => `/${slug}`)];
+  const paths = ["/", ...servicePages.map(({ slug }) => `/${slug}`), "/kullanim-kosullari", "/gizlilik-politikasi"];
   return paths.map((path) => ({ url: new URL(path, siteUrl).href }));
 }

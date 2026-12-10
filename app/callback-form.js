@@ -110,7 +110,9 @@ export function CallbackForm({ demo, initialInterest = "" }) {
       {demo ? (
         <p className="form-note">Önizleme formu. Denemek için örnek bilgiler kullanın.</p>
       ) : (
-        <p className="form-note">Bilgilerinizi bu aranma talebiyle ilgili size ulaşmak için kullanırız.</p>
+        <p className="form-note">
+          Bilgilerinizi bu aranma talebiyle ilgili size ulaşmak için kullanırız. <a href="/gizlilik-politikasi#aranma-talebi">Kişisel verileriniz hakkında bilgi alın.</a>
+        </p>
       )}
       <button className="button button-orange" disabled={busy}>
         {busy ? "Gönderiliyor…" : demo ? "Test talebi gönder" : "Beni arayın"}
