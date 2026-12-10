@@ -7,7 +7,7 @@ export default function AccountLayout({ children }) {
     <>
       <SiteHeader servicePage />
       <main id="icerik" className="hero">
-        <div className="shell section hero-copy">{children}</div>
+        <div className="shell section">{children}</div>
       </main>
       <SiteFooter servicePage callbackHref="/#aranma" />
     </>
