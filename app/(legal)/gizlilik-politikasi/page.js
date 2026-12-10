@@ -29,6 +29,16 @@ export default function PrivacyPage() {
         </p>
       </section>
 
+      <section id="abonelik-basvurusu">
+        <h2>Abonelik başvuruları</h2>
+        <p>
+          Başvuru formunda cep telefonu numaranızı, e-posta adresinizi ve seçtiğiniz reklam paketini elektronik olarak alır ve Hadi Konsol’da bekleyen başvuru olarak saklarız.
+          Bu bilgileri talebinizi değerlendirmek, abonelik işlemlerini hazırlamak ve başvurunuzla ilgili size ulaşmak için kullanırız.
+          Sözleşmenin tarafı olmanız ve işlemenin sözleşmenin kurulması için gerekli olması hâlinde KVKK m. 5/2(c), bir işletme adına başvurduğunuzda ise başvuruyu yürütmeye ilişkin meşru menfaatimiz kapsamında m. 5/2(f) uygulanır.
+        </p>
+        <p>Hadi Konsol’un barındırma ve veritabanı hizmetleri Vercel ile Neon altyapısını kullanır. Başvuru bilgileri, başvuruyu yürütmek için gereken süre boyunca saklanır.</p>
+      </section>
+
       <section>
         <h2>Site ziyareti ve teknik veriler</h2>
         <p>

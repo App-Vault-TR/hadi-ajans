@@ -97,7 +97,8 @@
 
 .form { display: grid; gap: .85rem; }
 .field { display: grid; gap: .35rem; color: var(--ink); font-size: .9rem; font-weight: 750; }
-.field small { color: var(--muted); font-weight: 600; }
+.note a { color: var(--orange-text); text-decoration: underline; text-underline-offset: .18em; }
+.error { color: #a01f1f; font-size: .9rem; }
 
 .field input {
   width: 100%;
@@ -113,18 +114,17 @@
   font-weight: 600;
 }
 
-.password { position: relative; }
-.password input { padding-right: 5.15rem; }
-.password button, .edit {
+.edit {
   min-height: 36px;
   border: 0;
+  margin-top: .65rem;
+  padding: 0 .1rem;
   background: transparent;
   color: var(--orange-text);
   font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
-
-.password button { position: absolute; inset: 6px 6px 6px auto; padding-inline: .65rem; }
-.edit { margin-top: .65rem; padding: 0 .1rem; text-decoration: underline; text-underline-offset: .2em; }
 
 .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .6rem; margin-top: 1.15rem; }
 .form .actions { margin-top: .15rem; }

@@ -9,6 +9,7 @@ const steps = [
   { label: "Hesap bilgileri", heading: "Hesap bilgilerinizi girin" },
   { label: "Kart kaydı", heading: "Kredi kartınızı kaydedin" },
 ];
+const serviceKinds = { google: "google_ads", meta: "meta_ads" };
 
 function PackageStep({ selectedPlan, onSelect, onContinue }) {
   return (
@@ -43,60 +44,37 @@ function PackageStep({ selectedPlan, onSelect, onContinue }) {
   );
 }
 
-function AccountStep({ contact, onContactChange, onBack, onContinue }) {
-  const [showPassword, setShowPassword] = useState(false);
-
+function AccountStep({ contact, onContactChange, onBack, onContinue, busy, error }) {
   function submit(event) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const phoneField = form.elements.namedItem("signup-phone");
-    const phone = phoneField.value.trim();
-    const digits = phone.replace(/\D/g, "");
-
-    if (!/^\+?[0-9 ().-]+$/.test(phone) || digits.length < 10 || digits.length > 15) {
-      phoneField.setCustomValidity("Alan koduyla birlikte geçerli bir telefon numarası girin.");
-      phoneField.reportValidity();
-      return;
-    }
-
-    form.elements.namedItem("signup-password").value = "";
     onContinue();
   }
 
   return (
-    <form className={styles.form} autoComplete="off" onSubmit={submit}>
+    <form className={styles.form} aria-busy={busy} onSubmit={submit}>
       <label className={styles.field} htmlFor="signup-phone">
-        Telefon numarası
+        Cep telefonu numarası
         <input
           id="signup-phone"
           type="tel"
+          autoComplete="tel"
           placeholder="05XX XXX XX XX"
           value={contact.phone}
           maxLength={26}
+          disabled={busy}
           required
-          onChange={(event) => {
-            event.currentTarget.setCustomValidity("");
-            onContactChange("phone", event.currentTarget.value);
-          }}
+          onChange={(event) => onContactChange("phone", event.currentTarget.value)}
         />
       </label>
       <label className={styles.field} htmlFor="signup-email">
         E-posta adresi
-        <input id="signup-email" type="email" placeholder="ornek@eposta.com" value={contact.email} maxLength={254} required onChange={(event) => onContactChange("email", event.currentTarget.value)} />
+        <input id="signup-email" type="email" autoComplete="email" placeholder="ornek@eposta.com" value={contact.email} maxLength={254} disabled={busy} required onChange={(event) => onContactChange("email", event.currentTarget.value)} />
       </label>
-      <div className={styles.field}>
-        <label htmlFor="signup-password">Şifre</label>
-        <div className={styles.password}>
-          <input id="signup-password" type={showPassword ? "text" : "password"} autoComplete="new-password" aria-describedby="signup-password-hint" minLength={8} maxLength={128} required />
-          <button type="button" onClick={() => setShowPassword(!showPassword)} aria-controls="signup-password" aria-label={showPassword ? "Şifreyi gizle" : "Şifreyi göster"}>
-            {showPassword ? "Gizle" : "Göster"}
-          </button>
-        </div>
-        <small id="signup-password-hint">En az 8 karakter kullanın.</small>
-      </div>
+      <p className={styles.note}>Panel girişi telefonunuza gelen WhatsApp koduyla yapılır. <a href="/gizlilik-politikasi#abonelik-basvurusu">Başvuru bilgilerinizin nasıl işlendiğini öğrenin.</a></p>
+      {error && <p className={styles.error} role="alert">{error}</p>}
       <div className={styles.actions}>
-        <button type="button" className="button button-outline" onClick={onBack}>Geri</button>
-        <button type="submit" className="button button-orange">Kart kaydına geç</button>
+        <button type="button" className="button button-outline" disabled={busy} onClick={onBack}>Geri</button>
+        <button type="submit" className="button button-orange" disabled={busy}>{busy ? "Kaydediliyor…" : "Kaydı tamamla"}</button>
       </div>
     </form>
   );
@@ -105,7 +83,7 @@ function AccountStep({ contact, onContactChange, onBack, onContinue }) {
 function CardStep({ plan, onBack }) {
   return (
     <>
-      <p className={styles.note}>Kart kaydı adımını aşağıdaki örnek kartla tamamlayabilirsiniz.</p>
+      <p className={styles.note}>Başvurunuz kaydedildi. Gerçek ödeme açılana kadar kart adımını örnek kartla görebilirsiniz.</p>
       <div className={styles.demoCard}>
         <span className={styles.cardChip} aria-hidden="true" />
         <strong>Örnek kredi kartı</strong>
@@ -123,9 +101,40 @@ export default function SignupFlow() {
   const [step, setStep] = useState(0);
   const [planId, setPlanId] = useState("");
   const [contact, setContact] = useState({ phone: "", email: "" });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const titleRef = useRef(null);
   const previousStep = useRef(0);
   const plan = packages.find(({ id }) => id === planId);
+
+  async function saveSignup() {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    const fallback = "Başvurunuz şu anda kaydedilemedi. Lütfen tekrar deneyin.";
+
+    try {
+      const response = await fetch("/musteri/api/m/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: contact.phone, email: contact.email, plan: serviceKinds[planId] }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setError([400, 429].includes(response.status) && typeof result.message === "string" ? result.message : fallback);
+        return;
+      }
+      if (result.status !== "pending_payment") {
+        setError(fallback);
+        return;
+      }
+      setStep(2);
+    } catch {
+      setError(fallback);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   useEffect(() => {
     if (previousStep.current !== step) {
@@ -138,7 +147,7 @@ export default function SignupFlow() {
     <div className={styles.flow}>
       <div className={styles.intro}>
         <h1>Hizmet Al</h1>
-        <p className={styles.demoNotice}><strong>Deneme akışı</strong> Kayıt ve kart adımlarını örnek bilgilerle deneyin.</p>
+        <p className={styles.demoNotice}><strong>Abonelik başvurusu</strong> Başvuru açık. Kart adımı şu anda önizleme olarak çalışıyor.</p>
       </div>
       <ol className={styles.steps} aria-label="Abonelik adımları">
         {steps.map(({ label }, index) => (
@@ -154,9 +163,14 @@ export default function SignupFlow() {
           {step === 1 && (
             <AccountStep
               contact={contact}
-              onContactChange={(field, value) => setContact((current) => ({ ...current, [field]: value }))}
-              onBack={() => setStep(0)}
-              onContinue={() => setStep(2)}
+              onContactChange={(field, value) => {
+                setContact((current) => ({ ...current, [field]: value }));
+                setError("");
+              }}
+              onBack={() => { setError(""); setStep(0); }}
+              onContinue={saveSignup}
+              busy={busy}
+              error={error}
             />
           )}
           {step === 2 && <CardStep plan={plan} onBack={() => setStep(1)} />}
@@ -169,7 +183,7 @@ export default function SignupFlow() {
               <div><dt>Aylık yönetim ücreti</dt><dd>{formatPrice(plan.fee)}</dd></div>
               <div><dt>Önerilen reklam bütçesi</dt><dd>{mediaBudget} / ay</dd></div>
             </dl>
-            <button type="button" className={styles.edit} onClick={() => setStep(0)}>Paketi değiştir</button>
+            <button type="button" className={styles.edit} disabled={busy} onClick={() => { setError(""); setStep(0); }}>Paketi değiştir</button>
           </aside>
         )}
       </div>
