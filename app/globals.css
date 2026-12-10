@@ -94,7 +94,8 @@ nav a:hover { color: var(--ink); background: var(--warm); }
 .button-orange:hover { background: var(--orange-hover); box-shadow: 0 9px 21px rgba(245, 90, 27, .28); transform: translateY(-1px); }
 .button-outline { background: var(--white); border-color: #eaded4; color: var(--ink); }
 .button-outline:hover { background: var(--warm); border-color: #f8b499; transform: translateY(-1px); }
-.header-cta { min-height: 43px; padding-inline: .91rem; font-size: .89rem; box-shadow: none; flex: none; }
+.header-actions { display: flex; gap: .5rem; }
+.header-cta { min-height: 43px; padding-inline: .91rem; font-size: .89rem; box-shadow: none; white-space: nowrap; }
 .button:disabled { cursor: wait; opacity: .68; }
 
 .hero {
@@ -365,6 +366,8 @@ details p { padding: 0 2rem 1rem 0; color: var(--muted); }
 
 @media (max-width: 950px) {
   .shell { width: calc(100% - 3rem); }
+  .header-content { gap: .8rem; }
+  .header-content nav a { padding-inline: .55rem; }
   .hero-grid { gap: 1.65rem; }
   .hero h1 { font-size: clamp(2.8rem, 6vw, 4.2rem); }
   .hero-photo { aspect-ratio: 1.16; border-radius: 1.7rem; }
@@ -412,6 +415,9 @@ details p { padding: 0 2rem 1rem 0; color: var(--muted); }
   .footer .brand img { width: 118px; height: auto; }
 }
 @media (max-width: 435px) {
+  .header-content .brand img { width: clamp(86px, 30vw, 120px); }
+  .header-actions { gap: .35rem; }
+  .header-cta { min-height: 44px; padding-inline: .62rem; font-size: .8rem; }
   .callback-form { grid-template-columns: 1fr; }
   .price-card dl div { font-size: .87rem; }
   .price-card .button { width: 100%; }

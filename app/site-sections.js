@@ -30,13 +30,8 @@ function SiteLogo() {
   );
 }
 
-export function SiteHeader({ servicePage = false, callbackHref = "#aranma" }) {
+export function SiteHeader({ servicePage = false }) {
   const homeLink = (hash) => servicePage ? `/${hash}` : hash;
-  const primaryAction = whatsappUrl
-    ? { href: whatsappUrl, label: "WhatsApp", icon: "message" }
-    : contactAction
-      ? { ...contactAction, icon: "phone" }
-      : { href: homeLink("#fiyatlar"), label: "Fiyatları görün", icon: "arrow" };
 
   return (
     <>
@@ -49,9 +44,10 @@ export function SiteHeader({ servicePage = false, callbackHref = "#aranma" }) {
             <a href={homeLink("#nasil")}>Nasıl başlarım?</a>
             <a href={homeLink("#ornek-panel")}>Örnek panel</a>
           </nav>
-          <a className="button button-orange header-cta" href={primaryAction.href === "#aranma" ? callbackHref : primaryAction.href}>
-            {primaryAction.label} <Icon name={primaryAction.icon} size={17} />
-          </a>
+          <div className="header-actions">
+            <a className="button button-outline header-cta" href="/musteripaneli">Panele Giriş</a>
+            <a className="button button-orange header-cta" href="/kayıtol">Hizmet Al</a>
+          </div>
         </div>
       </header>
 
