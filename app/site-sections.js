@@ -60,6 +60,7 @@ export function SiteFooter({ servicePage = false, callbackHref = "#aranma" }) {
     <footer className="shell footer">
       <a href="/" className="brand"><SiteLogo /></a>
       <a href={servicePage ? "/#fiyatlar" : "#fiyatlar"}>Fiyatlar</a>
+      <a href="/hadi-konsol">Hadi Konsol</a>
       {contactPhone ? (
         <a className="footer-phone" href={`tel:${contactPhone}`} aria-label={`Bizi arayın: ${contactPhoneLabel}`}>
           {contactPhoneLabel}
@@ -69,6 +70,7 @@ export function SiteFooter({ servicePage = false, callbackHref = "#aranma" }) {
       <nav className="footer-legal" aria-label="Yasal bilgiler">
         <a href="/kullanim-kosullari">Kullanım Koşulları</a>
         <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
+        <a href="/hadi-konsol#iade-kosullari">İade Politikası</a>
       </nav>
       <a className="footer-credit" href="https://sellfmedia.com/">by sellfmedia.com</a>
     </footer>

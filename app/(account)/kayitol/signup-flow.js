@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { formatPrice, mediaBudget, packages } from "../../../lib/packages";
+import { formatPrice, reportingPlans } from "../../../lib/packages";
 import styles from "./signup.module.css";
 
 const steps = [
@@ -14,9 +14,9 @@ const serviceKinds = { google: "google_ads", meta: "meta_ads" };
 function PackageStep({ selectedPlan, onSelect, onContinue }) {
   return (
     <fieldset className={styles.packageFieldset}>
-      <legend className="visually-hidden">Aylık reklam yönetimi paketleri</legend>
+      <legend className="visually-hidden">Aylık Hadi Konsol abonelikleri</legend>
       <div className={styles.packages}>
-        {packages.map((plan) => (
+        {reportingPlans.map((plan) => (
           <label key={plan.id} className={styles.package}>
             <span className={styles.packageHeader}>
               <span id={`signup-package-${plan.id}`} className={styles.packageName}>{plan.name}</span>
@@ -36,7 +36,7 @@ function PackageStep({ selectedPlan, onSelect, onContinue }) {
           </label>
         ))}
       </div>
-      <p className={styles.note}>Fiyatlar aylık yönetim ücretidir. Kanal başına önerilen reklam bütçesi ayrıca {mediaBudget} / ay.</p>
+      <p className={styles.note}>Fiyatlara vergiler dahildir. Abonelik Hadi Konsol erişimini kapsar. Reklam bütçesi ve ajans hizmetleri ayrı planlanır.</p>
       <div className={styles.actions}>
         <button type="button" className="button button-orange" disabled={!selectedPlan} onClick={onContinue}>Hesap bilgilerine geç</button>
       </div>
@@ -105,7 +105,7 @@ export default function SignupFlow() {
   const [error, setError] = useState("");
   const titleRef = useRef(null);
   const previousStep = useRef(0);
-  const plan = packages.find(({ id }) => id === planId);
+  const plan = reportingPlans.find(({ id }) => id === planId);
 
   async function saveSignup() {
     if (busy) return;
@@ -146,7 +146,7 @@ export default function SignupFlow() {
   return (
     <div className={styles.flow}>
       <div className={styles.intro}>
-        <h1>Hizmet Al</h1>
+        <h1>Hadi Konsol Aboneliği</h1>
         <p className={styles.demoNotice}><strong>Abonelik başvurusu</strong> Başvuru açık. Kart adımı şu anda önizleme olarak çalışıyor.</p>
       </div>
       <ol className={styles.steps} aria-label="Abonelik adımları">
@@ -180,8 +180,7 @@ export default function SignupFlow() {
             <h2 id="signup-summary-title">Paket özeti</h2>
             <p><strong>{plan.name}</strong></p>
             <dl>
-              <div><dt>Aylık yönetim ücreti</dt><dd>{formatPrice(plan.fee)}</dd></div>
-              <div><dt>Önerilen reklam bütçesi</dt><dd>{mediaBudget} / ay</dd></div>
+              <div><dt>Aylık abonelik · Vergiler dahil</dt><dd>{formatPrice(plan.fee)}</dd></div>
             </dl>
             <button type="button" className={styles.edit} disabled={busy} onClick={() => { setError(""); setStep(0); }}>Paketi değiştir</button>
           </aside>

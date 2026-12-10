@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       <section id="abonelik-basvurusu">
         <h2>Abonelik başvuruları</h2>
         <p>
-          Başvuru formunda cep telefonu numaranızı, e-posta adresinizi ve seçtiğiniz reklam paketini elektronik olarak alır ve Hadi Konsol’da bekleyen başvuru olarak saklarız.
+          Başvuru formunda cep telefonu numaranızı, e-posta adresinizi ve seçtiğiniz abonelik planını elektronik olarak alır ve Hadi Konsol’da bekleyen başvuru olarak saklarız.
           Bu bilgileri talebinizi değerlendirmek, abonelik işlemlerini hazırlamak ve başvurunuzla ilgili size ulaşmak için kullanırız.
           Sözleşmenin tarafı olmanız ve işlemenin sözleşmenin kurulması için gerekli olması hâlinde KVKK m. 5/2(c), bir işletme adına başvurduğunuzda ise başvuruyu yürütmeye ilişkin meşru menfaatimiz kapsamında m. 5/2(f) uygulanır.
         </p>

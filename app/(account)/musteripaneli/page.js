@@ -1,4 +1,4 @@
-import { formatPrice, packages } from "../../../lib/packages";
+import { formatPrice, reportingPlans } from "../../../lib/packages";
 import PanelLogin from "./panel-login";
 import styles from "./panel-login.module.css";
 
@@ -6,7 +6,7 @@ export const metadata = { title: "Panele Giriş | Hadi Ajans" };
 
 export default async function CustomerPanelPage({ searchParams }) {
   const { deneme } = await searchParams;
-  const plan = packages.find(({ id }) => id === deneme);
+  const plan = reportingPlans.find(({ id }) => id === deneme);
 
   if (deneme === "giris") {
     return (
@@ -30,7 +30,7 @@ export default async function CustomerPanelPage({ searchParams }) {
           <h3>{plan.name}</h3>
           <div className="price-total">
             <span className="price-amount">{formatPrice(plan.fee)}</span>
-            <span className="price-period">/ ay · Yönetim ücreti</span>
+            <span className="price-period">/ ay · Vergiler dahil</span>
           </div>
           <div className="price-actions">
             <a className="button button-outline" href="/kayıtol">Denemeyi yeniden başlat</a>
