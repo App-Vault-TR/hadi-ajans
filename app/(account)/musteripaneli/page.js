@@ -1,10 +1,24 @@
 import { formatPrice, packages } from "../../../lib/packages";
+import PanelLogin from "./panel-login";
+import styles from "./panel-login.module.css";
 
 export const metadata = { title: "Panele Giriş | Hadi Ajans" };
 
 export default async function CustomerPanelPage({ searchParams }) {
   const { deneme } = await searchParams;
   const plan = packages.find(({ id }) => id === deneme);
+
+  if (deneme === "giris") {
+    return (
+      <div className={styles.shell}>
+        <div className={styles.card}>
+          <h1>Müşteri Paneli</h1>
+          <p className={styles.lead}>Giriş denemesi tamamlandı. Canlı panelde aboneliğinizi ve reklamlarınızı burada takip edebileceksiniz.</p>
+          <a className="button button-outline" href="/musteripaneli">Giriş ekranına dön</a>
+        </div>
+      </div>
+    );
+  }
 
   if (plan) {
     return (
@@ -26,11 +40,5 @@ export default async function CustomerPanelPage({ searchParams }) {
     );
   }
 
-  return (
-    <div className="hero-copy">
-      <h1>Panele Giriş</h1>
-      <p>Müşteri paneli hazırlanıyor.</p>
-      <a className="button button-outline" href="/">Ana sayfaya dön</a>
-    </div>
-  );
+  return <PanelLogin />;
 }
