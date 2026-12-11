@@ -44,9 +44,9 @@ export default function HadiKonsolPage() {
         <section className="shell section" id="iade-kosullari">
           <div className="section-heading">
             <h2>İade Politikası</h2>
-            <p>Paddle üzerinden satın alınan Hadi Konsol aboneliklerinin iade koşullarını ve talep adımlarını Paddle’ın iade politikasında inceleyebilirsiniz.</p>
+            <p>Paddle üzerinden satın alınan Hadi Konsol abonelikleri için iade koşullarını ve başvuru adımlarını inceleyin.</p>
           </div>
-          <a className="text-link" href="https://www.paddle.com/legal/refund-policy">Paddle İade Politikası</a>
+          <a className="text-link" href="/iade-politikasi">İade koşullarını görün</a>
         </section>
       </main>
       <SiteFooter servicePage callbackHref="/#aranma" />
