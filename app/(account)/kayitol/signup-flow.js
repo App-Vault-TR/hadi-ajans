@@ -80,7 +80,7 @@ function AccountStep({ contact, onContactChange, onBack, onContinue, busy, error
   );
 }
 
-function CardStep({ plan, onBack }) {
+function CardStep({ onBack }) {
   return (
     <>
       <p className={styles.note}>Başvurunuz kaydedildi. Gerçek ödeme açılana kadar kart adımını örnek kartla görebilirsiniz.</p>
@@ -91,7 +91,7 @@ function CardStep({ plan, onBack }) {
       </div>
       <div className={styles.actions}>
         <button type="button" className="button button-outline" onClick={onBack}>Geri</button>
-        <a className="button button-orange" href={`/musteripaneli?deneme=${plan.id}`}>Deneme paneline geç</a>
+        <a className="button button-orange" href="/">Ana sayfaya dön</a>
       </div>
     </>
   );
@@ -114,7 +114,7 @@ export default function SignupFlow() {
     const fallback = "Başvurunuz şu anda kaydedilemedi. Lütfen tekrar deneyin.";
 
     try {
-      const response = await fetch("/musteri/api/m/signup", {
+      const response = await fetch("/musteripaneli/api/m/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone: contact.phone, email: contact.email, plan: serviceKinds[planId] }),
@@ -173,7 +173,7 @@ export default function SignupFlow() {
               error={error}
             />
           )}
-          {step === 2 && <CardStep plan={plan} onBack={() => setStep(1)} />}
+          {step === 2 && <CardStep onBack={() => setStep(1)} />}
         </section>
         {step > 0 && (
           <aside className={styles.summary} aria-labelledby="signup-summary-title">

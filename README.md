@@ -19,6 +19,6 @@ Google, Meta ve web sitesi açılış sayfaları ana sayfadaki hizmetlerden eri�
 
 Canlı formun başarılı e-posta yanıtından sonra tarayıcı `dataLayer` dizisine `generate_lead` olayını ekler. Olay yalnızca hizmet kimliğini ve sayfa yolunu içerir. Google Ads, GA4 veya Meta etiketi kurulduğunda dönüşüm bu olaya bağlanabilir.
 
-## Sonraki adım
+## Hadi Konsol (paneller)
 
-Müşteri giriş yolları `/giris` ve `/panel`, ekip yolları `/ekip/giris` ve `/ekip` olarak planlandı. Kimlik kontrolü, işletme üyeliği ve erişim kuralları, gerçek reklam verisi bağlanmadan önce uygulanır.
+Müşteri paneli `/musteripaneli`, personel paneli `/admin` adresindedir. Bu iki yol `next.config.mjs` içinde ayrı Vercel projesi olan Hadi Konsol'a (`https://hadi-konsol.vercel.app`) aktarılır ve yanıtları önbelleğe alınmaz. Sitede bu yollarla aynı adlı sayfa açılmamalıdır. `/kayıtol` formu başvuruyu `POST /musteripaneli/api/m/signup` adresine gönderir. Panelin kodu: https://github.com/App-Vault-TR/hadi-konsol
