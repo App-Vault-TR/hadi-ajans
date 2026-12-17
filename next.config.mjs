@@ -1,6 +1,7 @@
 // Hadi Konsol (müşteri ve personel paneli) ayrı Vercel projesinde çalışır.
 // /admin (personel) ve /musteripaneli (müşteri) yolları olduğu gibi oraya aktarılır.
-const konsol = "https://hadi-konsol.vercel.app";
+// Yerelde denemek için: KONSOL_ORIGIN=http://localhost:5174
+const konsol = process.env.KONSOL_ORIGIN || "https://hadi-konsol.vercel.app";
 const konsolPaths = ["/admin", "/musteripaneli"];
 
 export default {

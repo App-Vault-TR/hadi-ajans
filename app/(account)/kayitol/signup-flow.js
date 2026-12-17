@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { formatPrice, reportingPlans } from "../../../lib/packages";
+import { BillingStep, emptyDetails, PaymentStep } from "./payment-steps";
 import styles from "./signup.module.css";
 
 const steps = [
@@ -9,9 +10,14 @@ const steps = [
   { label: "Hesap bilgileri", heading: "Hesap bilgilerinizi girin" },
   { label: "Kart kaydı", heading: "Kredi kartınızı kaydedin" },
 ];
+const paymentSteps = [
+  { label: "Paket", heading: "Paketinizi seçin" },
+  { label: "Bilgiler", heading: "Fatura ve hesap bilgileri" },
+  { label: "Ödeme", heading: "Kartla ödeme" },
+];
 const serviceKinds = { google: "google_ads", meta: "meta_ads" };
 
-function PackageStep({ selectedPlan, onSelect, onContinue }) {
+function PackageStep({ selectedPlan, ready, onSelect, onContinue }) {
   return (
     <fieldset className={styles.packageFieldset}>
       <legend className="visually-hidden">Aylık Hadi Konsol abonelikleri</legend>
@@ -38,7 +44,7 @@ function PackageStep({ selectedPlan, onSelect, onContinue }) {
       </div>
       <p className={styles.note}>Fiyatlara vergiler dahildir. Abonelik Hadi Konsol erişimini kapsar. Reklam bütçesi ve ajans hizmetleri ayrı planlanır.</p>
       <div className={styles.actions}>
-        <button type="button" className="button button-orange" disabled={!selectedPlan} onClick={onContinue}>Hesap bilgilerine geç</button>
+        <button type="button" className="button button-orange" disabled={!selectedPlan || !ready} onClick={onContinue}>Hesap bilgilerine geç</button>
       </div>
     </fieldset>
   );
@@ -98,6 +104,10 @@ function CardStep({ onBack }) {
 }
 
 export default function SignupFlow() {
+  // null: soruluyor. Yanıt gelmezse ödeme kapalı sayılır ve form yalnızca başvuru alır.
+  const [payment, setPayment] = useState(null);
+  const [details, setDetails] = useState(emptyDetails);
+  const [checkoutForm, setCheckoutForm] = useState("");
   const [step, setStep] = useState(0);
   const [planId, setPlanId] = useState("");
   const [contact, setContact] = useState({ phone: "", email: "" });
@@ -136,6 +146,48 @@ export default function SignupFlow() {
     }
   }
 
+  async function startPayment() {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    const fallback = "Ödeme sayfası şu anda açılamadı. Lütfen tekrar deneyin.";
+    const { companyTitle, taxOffice, taxNumber, ...common } = details;
+
+    try {
+      const response = await fetch("/musteripaneli/api/m/subscriptions/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...common,
+          ...(details.billing === "company" && { companyTitle, taxOffice, taxNumber }),
+          plan: serviceKinds[planId],
+          shownAmountKurus: plan.fee * 100,
+          termsVersion: payment.termsVersion,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.checkoutFormContent) {
+        setError(response.status < 500 && typeof result.message === "string" ? result.message : fallback);
+        return;
+      }
+      setCheckoutForm(result.checkoutFormContent);
+      setStep(2);
+    } catch {
+      setError(fallback);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    let current = true;
+    fetch("/musteripaneli/api/m/subscriptions/config")
+      .then((response) => (response.ok ? response.json() : { enabled: false }))
+      .catch(() => ({ enabled: false }))
+      .then((config) => { if (current) setPayment(config); });
+    return () => { current = false; };
+  }, []);
+
   useEffect(() => {
     if (previousStep.current !== step) {
       previousStep.current = step;
@@ -143,14 +195,18 @@ export default function SignupFlow() {
     }
   }, [step]);
 
+  const payable = payment?.enabled === true;
+  const flowSteps = payable ? paymentSteps : steps;
+
   return (
     <div className={styles.flow}>
       <div className={styles.intro}>
         <h1>Hadi Konsol Aboneliği</h1>
-        <p className={styles.demoNotice}><strong>Abonelik başvurusu</strong> Başvuru açık. Kart adımı şu anda önizleme olarak çalışıyor.</p>
+        {payment && !payable && <p className={styles.demoNotice}><strong>Abonelik başvurusu</strong> Başvuru açık. Kart adımı şu anda önizleme olarak çalışıyor.</p>}
+        {payable && payment.sandbox && <p className={styles.demoNotice}><strong>Test ortamı</strong> Gerçek ödeme alınmaz. Yalnızca iyzico test kartlarını kullanın.</p>}
       </div>
       <ol className={styles.steps} aria-label="Abonelik adımları">
-        {steps.map(({ label }, index) => (
+        {flowSteps.map(({ label }, index) => (
           <li key={label} aria-current={index === step ? "step" : undefined} data-complete={index < step}>
             <span aria-hidden="true">{index + 1}</span>{label}
           </li>
@@ -158,9 +214,24 @@ export default function SignupFlow() {
       </ol>
       <div className={step === 0 ? undefined : styles.columns}>
         <section className={styles.surface} aria-labelledby="signup-step-title">
-          <h2 id="signup-step-title" ref={titleRef} tabIndex={-1} className={styles.stepTitle}>{steps[step].heading}</h2>
-          {step === 0 && <PackageStep selectedPlan={planId} onSelect={setPlanId} onContinue={() => setStep(1)} />}
-          {step === 1 && (
+          <h2 id="signup-step-title" ref={titleRef} tabIndex={-1} className={styles.stepTitle}>{flowSteps[step].heading}</h2>
+          {step === 0 && <PackageStep selectedPlan={planId} ready={payment !== null} onSelect={setPlanId} onContinue={() => setStep(1)} />}
+          {payable && step === 1 && (
+            <BillingStep
+              plan={plan}
+              details={details}
+              onChange={(field, value) => {
+                setDetails((current) => ({ ...current, [field]: value }));
+                setError("");
+              }}
+              onBack={() => { setError(""); setStep(0); }}
+              onContinue={startPayment}
+              busy={busy}
+              error={error}
+            />
+          )}
+          {payable && step === 2 && <PaymentStep content={checkoutForm} onBack={() => setStep(1)} />}
+          {!payable && step === 1 && (
             <AccountStep
               contact={contact}
               onContactChange={(field, value) => {
@@ -173,7 +244,7 @@ export default function SignupFlow() {
               error={error}
             />
           )}
-          {step === 2 && <CardStep onBack={() => setStep(1)} />}
+          {!payable && step === 2 && <CardStep onBack={() => setStep(1)} />}
         </section>
         {step > 0 && (
           <aside className={styles.summary} aria-labelledby="signup-summary-title">
