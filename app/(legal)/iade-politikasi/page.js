@@ -26,6 +26,10 @@ export default function RefundPolicyPage() {
         <p>
           İptalden sonra kartınızdan yeni ödeme alınmaz. Ödediğiniz dönemin sonuna kadar paneli kullanmaya devam edersiniz.
         </p>
+        <p>
+          Dönem sonunu beklemeden hemen ayrılmak isterseniz bunu aynı e-posta adresine yazın.
+          Aboneliğinizi en geç 7 gün içinde sona erdirir, kalan günlere düşen tutarı 15 gün içinde kesinti yapmadan iade ederiz.
+        </p>
       </section>
 
       <section id="cayma-hakki">
@@ -38,13 +42,12 @@ export default function RefundPolicyPage() {
           Caymak için süre dolmadan <a href="mailto:team@sellfmedia.com">team@sellfmedia.com</a> adresine, abonelikte kullandığınız telefon numarasını veya e-posta adresini belirterek caymak istediğinizi yazın.
           Talebinizin bize ulaştığını e-postayla doğrularız. Cayma durumunda aboneliğiniz sona erer, panel erişiminiz kapanır ve ödediğiniz tutarın tamamı iade edilir.
         </p>
-        <p>Panelden yapılan iptal yalnızca sonraki ödemeleri durdurur. Ödemenizin iadesini istiyorsanız cayma talebinizi ayrıca e-postayla iletin.</p>
+        <p>Panelden yapılan iptal yalnızca sonraki ödemeleri durdurur. Ödemenizin tamamını geri almak istiyorsanız cayma talebinizi ayrıca e-postayla iletin.</p>
       </section>
 
       <section id="diger-iadeler">
-        <h2>14 günden sonraki iadeler</h2>
+        <h2>Hatalı ödemeler ve diğer haklar</h2>
         <p>
-          Cayma süresi geçtikten sonra iptal edilen aboneliklerde, kullanmaya devam edebileceğiniz ödenmiş dönem için kısmi iade yapılmaz.
           Hatalı veya mükerrer alınan ödemeler, süreye bakılmaksızın iade edilir. Hizmetin ayıplı olması dahil, mevzuattan doğan diğer haklarınız saklıdır.
         </p>
       </section>
@@ -52,7 +55,7 @@ export default function RefundPolicyPage() {
       <section id="iade-yontemi">
         <h2>İadenin yapılması</h2>
         <p>
-          İadeyi, talebinizin bize ulaştığı tarihten itibaren en geç 14 gün içinde, ödemede kullandığınız karta, tek seferde ve sizden masraf almadan yaparız.
+          Cayma iadesini, talebinizin bize ulaştığı tarihten itibaren en geç 14 gün içinde yaparız. Bütün iadeler ödemede kullandığınız karta, tek seferde ve sizden masraf alınmadan yapılır.
           Tutarın kartınıza yansıma süresi bankanıza göre değişebilir.
         </p>
       </section>

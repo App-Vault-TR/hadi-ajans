@@ -10,10 +10,10 @@ export default function PrivacyPage() {
   return (
     <>
       <h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
-      <p className="legal-updated">Son güncelleme <time dateTime="2026-12-10">10 Aralık 2026</time></p>
+      <p className="legal-updated">Son güncelleme <time dateTime="2026-12-17">17 Aralık 2026</time></p>
       <p>
         6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu, Hadi Ajans markasını işleten Konuk Reklam Pazarlama ve Ticaret Limited Şirketi’dir.
-        Bu metin, hadiajans.com’un herkese açık sayfalarını ziyaret ettiğinizde ve bu sayfalardaki kanallardan bize ulaştığınızda işlenen kişisel verileri kapsar.
+        Bu metin, hadiajans.com’u ziyaret ettiğinizde, bize ulaştığınızda, Hadi Konsol aboneliği aldığınızda ve müşteri panelini kullandığınızda işlenen kişisel verileri kapsar.
       </p>
 
       <section id="aranma-talebi">
@@ -36,7 +36,37 @@ export default function PrivacyPage() {
           Bu bilgileri talebinizi değerlendirmek, abonelik işlemlerini hazırlamak ve başvurunuzla ilgili size ulaşmak için kullanırız.
           Sözleşmenin tarafı olmanız ve işlemenin sözleşmenin kurulması için gerekli olması hâlinde KVKK m. 5/2(c), bir işletme adına başvurduğunuzda ise başvuruyu yürütmeye ilişkin meşru menfaatimiz kapsamında m. 5/2(f) uygulanır.
         </p>
-        <p>Hadi Konsol’un barındırma ve veritabanı hizmetleri Vercel ile Neon altyapısını kullanır. Başvuru bilgileri, başvuruyu yürütmek için gereken süre boyunca saklanır.</p>
+        <p>Başvuru bilgileri, başvuruyu yürütmek için gereken süre boyunca saklanır.</p>
+      </section>
+
+      <section id="abonelik-odemesi">
+        <h2>Kartla abonelik</h2>
+        <p>
+          Kartla ödeme açık olduğunda işletme adınızı, adınızı, soyadınızı, telefon numaranızı, e-posta adresinizi, fatura adresinizi ve şirket faturası istiyorsanız unvanınızı, vergi dairenizi ve vergi numaranızı alırız.
+          Seçtiğiniz paketi, ödeme durumunu, onayladığınız sözleşme metninin sürümünü, onay zamanını ve onay sırasındaki IP adresinizi kaydederiz.
+        </p>
+        <p>
+          T.C. kimlik numaranızı ödeme kuruluşu iyzico istediği için alır, iyzico’ya iletir ve alıcı kimliği olarak saklamayız.
+          Şahıs işletmelerinde vergi numarası kimlik numarasıyla aynı olabilir. Bu durumda numara fatura bilgisi olarak saklanır.
+          Kart bilgilerinizi doğrudan iyzico’ya girersiniz. Kart numaranızı ve güvenlik kodunuzu görmeyiz ve saklamayız.
+        </p>
+        <p>
+          Bu verileri sözleşmeyi kurmak ve yürütmek (m. 5/2(c)), fatura düzenlemek ve kayıt saklama yükümlülüklerimizi yerine getirmek (m. 5/2(ç)) ve olası uyuşmazlıklarda haklarımızı korumak (m. 5/2(e)) için işleriz.
+          Ödemesi tamamlanmayan formlardaki bilgiler yaklaşık 7 gün sonra silinir.
+        </p>
+      </section>
+
+      <section id="musteri-paneli">
+        <h2>Müşteri paneli</h2>
+        <p>
+          Panele giriş için adınızı ve cep telefonu numaranızı kullanırız. Giriş kodu numaranıza WhatsApp üzerinden gönderilir. Kodun kendisini değil, şifrelenmiş özetini en fazla 5 dakika saklarız.
+          Giriş yaptığınız cihaza, sizi 7 gün boyunca tanıyan zorunlu bir oturum çerezi yerleştirilir. Çıkış yaptığınızda bu oturum kapanır. Seçtiğiniz işletme ve rapor dönemi tarayıcınızda hatırlanır.
+        </p>
+        <p>
+          Panelde işletmenize ait reklam hesabının harcama, tıklama ve talep sayılarını gösterir, reklam bütçesi taleplerinizi kaydederiz.
+          Güvenlik için giriş denemelerini IP adresi ve telefon numarasına göre kısa süreli sayar, girişleri ve önemli işlemleri telefon numarasını maskeleyerek denetim kaydına yazarız.
+        </p>
+        <p>Bu verileri sözleşmeyi yürütmek (m. 5/2(c)) ve panelin güvenliğini sağlamaya ilişkin meşru menfaatimiz (m. 5/2(f)) kapsamında işleriz.</p>
       </section>
 
       <section>
@@ -51,6 +81,12 @@ export default function PrivacyPage() {
         <h2>Verilerin paylaşılması ve yurt dışına aktarım</h2>
         <p>
           Site istekleri Vercel’in barındırma altyapısından geçer. Aranma formu açık olduğunda form bilgileri, talebi ekibimize iletmek için Resend ve e-posta altyapısı üzerinden işlenir.
+          Hadi Konsol’un barındırma, veritabanı ve oturum hizmetleri Vercel, Neon ve Upstash altyapısında, Almanya’nın Frankfurt kentindeki sunucularda çalışır.
+          Kartla ödemede abonelik ve fatura bilgileriniz ödeme kuruluşu iyzico’ya (iyzi Ödeme ve Elektronik Para Hizmetleri A.Ş.) aktarılır.
+          Panel giriş kodunu iletmek için telefon numaranız WhatsApp’ın altyapısına gönderilir. Reklam verileri Google ve Meta’dan alınır.
+          Yazılımın geliştirilmesi ve işletilmesinde teknik hizmet sağlayıcımız Zash Studio bu verilere görevi gereği erişebilir.
+        </p>
+        <p>
           WhatsApp üzerinden bize ulaştığınızda, numaranız ve iletileriniz WhatsApp’ın altyapısı üzerinden bize ulaşır. WhatsApp, kendi hizmetine ilişkin veri işlemlerini kendi gizlilik politikası kapsamında yürütür.
         </p>
         <p>
@@ -64,6 +100,7 @@ export default function PrivacyPage() {
         <h2>Saklama süresi</h2>
         <p>
           İletişim bilgilerini talebi değerlendirmek ve görüşmeyi sonuçlandırmak için gereken süre boyunca, teknik verileri ise sitenin işletimi ve güvenliği için gereken süre boyunca saklarız.
+          Abonelik, onay ve cayma kayıtlarını en az 3 yıl, fatura ve muhasebe kayıtlarını ilgili mevzuatın öngördüğü süre boyunca saklarız.
           Bir yasal saklama yükümlülüğü veya uyuşmazlık varsa ilgili süreler esas alınır. İşleme nedenleri ortadan kalktığında verileri KVKK uyarınca siler, yok eder veya anonim hâle getiririz.
         </p>
       </section>
