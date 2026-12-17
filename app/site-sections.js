@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CallbackForm } from "./callback-form";
+import { PaymentLogos } from "./payment-logos";
 import { callbackMode, contactAction, contactPhone, contactPhoneLabel, hasCallback, whatsappUrl } from "../lib/callback-mode";
 import { legalReady } from "../lib/company";
 
@@ -74,7 +75,10 @@ export function SiteFooter({ servicePage = false, callbackHref = "#aranma" }) {
         <a href="/iade-politikasi">İptal ve İade</a>
         {legalReady && <a href="/mesafeli-satis-sozlesmesi">Mesafeli Satış Sözleşmesi</a>}
       </nav>
-      <a className="footer-credit" href="https://sellfmedia.com/">by sellfmedia.com</a>
+      <div className="footer-bottom">
+        <PaymentLogos />
+        <a className="footer-credit" href="https://sellfmedia.com/">by sellfmedia.com</a>
+      </div>
     </footer>
   );
 }

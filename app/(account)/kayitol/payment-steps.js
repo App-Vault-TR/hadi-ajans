@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { formatPrice } from "../../../lib/packages";
+import { PaymentLogos } from "../../payment-logos";
 import styles from "./signup.module.css";
 
 export const emptyDetails = {
@@ -118,6 +119,7 @@ export function PaymentStep({ content, onBack }) {
   return (
     <>
       <p className={styles.note}>Kart bilgileriniz doğrudan iyzico’ya iletilir. Hadi Ajans kart bilgilerinizi görmez ve saklamaz.</p>
+      <div className={styles.logos}><PaymentLogos /></div>
       <div id="iyzipay-checkout-form" className="responsive" />
       <div ref={holder} />
       <div className={styles.actions}>

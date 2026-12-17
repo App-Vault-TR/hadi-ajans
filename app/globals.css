@@ -353,6 +353,11 @@ details p { padding: 0 2rem 1rem 0; color: var(--muted); }
 .footer-legal { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 .footer-credit { color: var(--muted); white-space: nowrap; }
 .footer-phone { white-space: nowrap; }
+.footer-bottom { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.payment-logos { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.payment-logos img { width: auto; height: 20px; }
+.payment-logos img[src*="mastercard"] { height: 24px; }
+.payment-logos img[src*="visa"] { height: 15px; }
 .footer a:hover { color: var(--orange-text); }
 
 .legal-document { max-width: 74ch; padding-block: clamp(2.5rem, 6vw, 5.5rem); }
