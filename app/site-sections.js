@@ -70,7 +70,7 @@ export function SiteFooter({ servicePage = false, callbackHref = "#aranma" }) {
       <nav className="footer-legal" aria-label="Yasal bilgiler">
         <a href="/kullanim-kosullari">Kullanım Koşulları</a>
         <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
-        <a href="/iade-politikasi">İade Politikası</a>
+        <a href="/iade-politikasi">İptal ve İade</a>
       </nav>
       <a className="footer-credit" href="https://sellfmedia.com/">by sellfmedia.com</a>
     </footer>
