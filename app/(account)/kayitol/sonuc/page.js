@@ -6,7 +6,15 @@ const results = {
   basarili: {
     heading: "Ödemeniz alındı",
     text: "Aboneliğiniz başladı. Ekibimiz reklam hesabınızı panele bağlayınca cep telefonu numaranızla giriş yapabilirsiniz.",
-    action: { href: "/", label: "Ana sayfaya dön" },
+    note: "Sözleşmenizin örneğini indirip saklayın. Bu tarayıcıda 24 saat, sonrasında müşteri panelindeki Abonelik sayfasında bulabilirsiniz.",
+    action: { href: "/musteripaneli/api/m/subscriptions/contract", label: "Sözleşmenizi indirin (PDF)" },
+    home: true,
+  },
+  belge: {
+    heading: "Belgeye buradan ulaşılamıyor",
+    text: "İndirme bağlantısı yalnızca ödemenin yapıldığı tarayıcıda ve 24 saat çalışır. Sözleşmenizi müşteri panelindeki Abonelik sayfasından indirebilirsiniz.",
+    action: { href: "/musteripaneli/abonelik", label: "Müşteri paneline git" },
+    home: true,
   },
   basarisiz: {
     heading: "Ödeme tamamlanmadı",
@@ -29,7 +37,9 @@ export default async function PaymentResultPage({ searchParams }) {
       <section className={styles.surface} aria-labelledby="payment-result-title">
         <h1 id="payment-result-title" className={styles.resultTitle}>{result.heading}</h1>
         <p>{result.text}</p>
+        {result.note && <p className={styles.resultNote}>{result.note}</p>}
         <div className={styles.actions}>
+          {result.home && <a className="button button-outline" href="/">Ana sayfaya dön</a>}
           <a className="button button-orange" href={result.action.href}>{result.action.label}</a>
         </div>
       </section>

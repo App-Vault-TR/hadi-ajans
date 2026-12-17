@@ -84,7 +84,7 @@ export default function PrivacyPage() {
           Hadi Konsol’un barındırma, veritabanı ve oturum hizmetleri Vercel, Neon ve Upstash altyapısında, Almanya’nın Frankfurt kentindeki sunucularda çalışır.
           Kartla ödemede abonelik ve fatura bilgileriniz ödeme kuruluşu iyzico’ya (iyzi Ödeme ve Elektronik Para Hizmetleri A.Ş.) aktarılır.
           Panel giriş kodunu iletmek için telefon numaranız WhatsApp’ın altyapısına gönderilir. Reklam verileri Google ve Meta’dan alınır.
-          Yazılımın geliştirilmesi ve işletilmesinde teknik hizmet sağlayıcımız Zash Studio bu verilere görevi gereği erişebilir.
+          Yazılım ve teknik destek hizmeti aldığımız sağlayıcılar, yalnızca görevlerinin gerektirdiği ölçüde bu verilere erişebilir.
         </p>
         <p>
           WhatsApp üzerinden bize ulaştığınızda, numaranız ve iletileriniz WhatsApp’ın altyapısı üzerinden bize ulaşır. WhatsApp, kendi hizmetine ilişkin veri işlemlerini kendi gizlilik politikası kapsamında yürütür.
