@@ -71,7 +71,7 @@ export default function RefundPolicyPage() {
       <section id="basvuru">
         <h2>İletişim ve başvuru yolları</h2>
         <p>
-          Konuk Reklam Pazarlama ve Ticaret Limited Şirketi, Merkez Mahallesi, Silahşör Caddesi, Bomontiada Eski Bira Fabrikaları No:42/1, Şişli/İstanbul.
+          Konuk Reklam Pazarlama ve Ticaret Limited Şirketi, İstinye Mahallesi, Boğaziçi Caddesi No:17 B, Sarıyer/İstanbul.
           E-posta <a href="mailto:team@sellfmedia.com">team@sellfmedia.com</a>.
         </p>
         <p>Tüketiciler, uyuşmazlık hâlinde mevzuattaki parasal sınırlara göre tüketici hakem heyetine veya tüketici mahkemesine başvurabilir.</p>

@@ -13,7 +13,7 @@ export function SellerDetails() {
       <li>Telefon: {info("phone", "telefon")}</li>
       <li>E-posta: <a href={`mailto:${company.email}`}>{company.email}</a></li>
       <li>Vergi dairesi ve numarası: {info("taxOffice", "vergi dairesi")}, {info("taxNumber", "vergi numarası")}</li>
-      <li>MERSİS numarası: {info("mersis", "MERSİS numarası")}</li>
+      {(company.mersis || !legalReady) && <li>MERSİS numarası: {info("mersis", "MERSİS numarası")}</li>}
       {(company.kep || !legalReady) && <li>KEP adresi: {info("kep", "KEP adresi")}</li>}
     </ul>
   );

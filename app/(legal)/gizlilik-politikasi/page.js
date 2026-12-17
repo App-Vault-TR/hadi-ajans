@@ -117,7 +117,7 @@ export default function PrivacyPage() {
           <li>Verilerin kanuna aykırı işlenmesi nedeniyle uğradığınız zararın giderilmesini isteme.</li>
         </ul>
         <p>
-          Başvurunuzu Konuk Reklam Pazarlama ve Ticaret Limited Şirketi’ne, Merkez Mahallesi, Silahşör Caddesi, Bomontiada Eski Bira Fabrikaları No:42/1, Şişli/İstanbul adresine yazılı olarak veya mevzuatın öngördüğü diğer başvuru yöntemleriyle iletebilirsiniz.
+          Başvurunuzu Konuk Reklam Pazarlama ve Ticaret Limited Şirketi’ne, İstinye Mahallesi, Boğaziçi Caddesi No:17 B, Sarıyer/İstanbul adresine yazılı olarak veya mevzuatın öngördüğü diğer başvuru yöntemleriyle iletebilirsiniz.
           Daha önce bize bildirdiğiniz ve sistemimizde kayıtlı olan e-posta adresinizden <a href="mailto:team@sellfmedia.com">team@sellfmedia.com</a> adresine de başvurabilirsiniz.
           Başvurular, talebin niteliğine göre en geç 30 gün içinde sonuçlandırılır.
         </p>
