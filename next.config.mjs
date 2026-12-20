@@ -22,9 +22,21 @@ export default {
   async headers() {
     // Panel yanıtları (müşteri verisi) Vercel'de önbelleğe alınmasın.
     const noCache = [{ key: "x-vercel-enable-rewrite-caching", value: "0" }];
-    return konsolPaths.flatMap((path) => [
-      { source: path, headers: noCache },
-      { source: `${path}/:path*`, headers: noCache },
-    ]);
+    // Sitenin güvenlik başlıkları. Panel yolları dışarıda: onların başlıklarını Hadi Konsol kendisi gönderir.
+    // CSP yalnızca gömülmeyi ve tehlikeli eski özellikleri kapatır; Next.js'in kendi betikleri etkilenmez.
+    const security = [
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'" },
+    ];
+    return [
+      { source: "/((?!admin(?:/|$)|musteripaneli(?:/|$)).*)", headers: security },
+      ...konsolPaths.flatMap((path) => [
+        { source: path, headers: noCache },
+        { source: `${path}/:path*`, headers: noCache },
+      ]),
+    ];
   },
 };
