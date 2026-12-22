@@ -149,20 +149,6 @@
 .summary dt { color: var(--muted); }
 .summary dd { font-weight: 800; white-space: nowrap; }
 
-.demoCard {
-  display: grid;
-  gap: .3rem;
-  width: min(100%, 18rem);
-  margin-top: 1rem;
-  padding: 1.15rem;
-  border-radius: 1rem;
-  background: linear-gradient(145deg, #352b25, #171412);
-  color: var(--white);
-}
-
-.cardChip { width: 1.8rem; height: 1.3rem; margin-bottom: .45rem; border: 1px solid #bc9c78; border-radius: .3rem; background: #d4b696; }
-.demoCard > span:last-child { color: #f6e9de; letter-spacing: .16em; }
-
 @media (max-width: 680px) {
   .columns, .packages, .pair { grid-template-columns: minmax(0, 1fr); }
   .steps { gap: .35rem; }

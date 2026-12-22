@@ -7,8 +7,8 @@ import styles from "./signup.module.css";
 
 const steps = [
   { label: "Paket", heading: "Paketinizi seçin" },
-  { label: "Hesap bilgileri", heading: "Hesap bilgilerinizi girin" },
-  { label: "Kart kaydı", heading: "Kredi kartınızı kaydedin" },
+  { label: "İletişim", heading: "İletişim bilgilerinizi girin" },
+  { label: "Başvuru alındı", heading: "Başvurunuz alındı" },
 ];
 const paymentSteps = [
   { label: "Paket", heading: "Paketinizi seçin" },
@@ -44,7 +44,7 @@ function PackageStep({ selectedPlan, ready, onSelect, onContinue }) {
       </div>
       <p className={styles.note}>Fiyatlara vergiler dahildir. Abonelik Hadi Konsol erişimini kapsar. Reklam bütçesi ve ajans hizmetleri ayrı planlanır.</p>
       <div className={styles.actions}>
-        <button type="button" className="button button-orange" disabled={!selectedPlan || !ready} onClick={onContinue}>Hesap bilgilerine geç</button>
+        <button type="button" className="button button-orange" disabled={!selectedPlan || !ready} onClick={onContinue}>Devam et</button>
       </div>
     </fieldset>
   );
@@ -80,23 +80,17 @@ function AccountStep({ contact, onContactChange, onBack, onContinue, busy, error
       {error && <p className={styles.error} role="alert">{error}</p>}
       <div className={styles.actions}>
         <button type="button" className="button button-outline" disabled={busy} onClick={onBack}>Geri</button>
-        <button type="submit" className="button button-orange" disabled={busy}>{busy ? "Kaydediliyor…" : "Kaydı tamamla"}</button>
+        <button type="submit" className="button button-orange" disabled={busy}>{busy ? "Gönderiliyor…" : "Başvuruyu gönder"}</button>
       </div>
     </form>
   );
 }
 
-function CardStep({ onBack }) {
+function ReceivedStep() {
   return (
     <>
-      <p className={styles.note}>Başvurunuz kaydedildi. Gerçek ödeme açılana kadar kart adımını örnek kartla görebilirsiniz.</p>
-      <div className={styles.demoCard}>
-        <span className={styles.cardChip} aria-hidden="true" />
-        <strong>Örnek kredi kartı</strong>
-        <span>•••• 4242</span>
-      </div>
+      <p className={styles.note}>Ekibimiz en kısa sürede cep telefonunuzdan size ulaşıp aboneliğinizi başlatacak. Şu anda sizden ödeme alınmadı.</p>
       <div className={styles.actions}>
-        <button type="button" className="button button-outline" onClick={onBack}>Geri</button>
         <a className="button button-orange" href="/">Ana sayfaya dön</a>
       </div>
     </>
@@ -202,7 +196,7 @@ export default function SignupFlow() {
     <div className={styles.flow}>
       <div className={styles.intro}>
         <h1>Hadi Konsol Aboneliği</h1>
-        {payment && !payable && <p className={styles.demoNotice}><strong>Abonelik başvurusu</strong> Başvuru açık. Kart adımı şu anda önizleme olarak çalışıyor.</p>}
+        {payment && !payable && <p className={styles.demoNotice}><strong>Abonelik başvurusu</strong> Bilgilerinizi bırakın, ekibimiz size ulaşsın. Bu adımda ödeme alınmaz.</p>}
         {payable && payment.sandbox && <p className={styles.demoNotice}><strong>Test ortamı</strong> Gerçek ödeme alınmaz. Yalnızca iyzico test kartlarını kullanın.</p>}
       </div>
       <ol className={styles.steps} aria-label="Abonelik adımları">
@@ -244,7 +238,7 @@ export default function SignupFlow() {
               error={error}
             />
           )}
-          {!payable && step === 2 && <CardStep onBack={() => setStep(1)} />}
+          {!payable && step === 2 && <ReceivedStep />}
         </section>
         {step > 0 && (
           <aside className={styles.summary} aria-labelledby="signup-summary-title">
@@ -253,7 +247,7 @@ export default function SignupFlow() {
             <dl>
               <div><dt>Aylık abonelik · Vergiler dahil</dt><dd>{formatPrice(plan.fee)}</dd></div>
             </dl>
-            <button type="button" className={styles.edit} disabled={busy} onClick={() => { setError(""); setStep(0); }}>Paketi değiştir</button>
+            {(payable || step === 1) && <button type="button" className={styles.edit} disabled={busy} onClick={() => { setError(""); setStep(0); }}>Paketi değiştir</button>}
           </aside>
         )}
       </div>

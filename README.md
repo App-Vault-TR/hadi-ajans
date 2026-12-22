@@ -11,7 +11,7 @@ npm run dev
 
 ## Aranma talepleri
 
-Canlı aranma talepleri doğrudan e-posta iletilir. Vercel Production ortamında `RESEND_API_KEY`, doğrulanmış gönderici `CALLBACK_EMAIL_FROM` ve alıcı posta kutusu `CALLBACK_EMAIL_TO` birlikte tanımlandığında form açılır. Preview her zaman test modundadır. Doğrudan arama ve WhatsApp bağlantıları için `CONTACT_PHONE` değerini uluslararası biçimde tanımlayın (ör. `+905550000000`). Ortam değişkeni eklendiğinde yeniden dağıtım gerekir.
+Canlı aranma talepleri doğrudan e-posta iletilir. Vercel Production ortamında `RESEND_API_KEY`, doğrulanmış gönderici `CALLBACK_EMAIL_FROM` ve alıcı posta kutusu `CALLBACK_EMAIL_TO` birlikte tanımlandığında form açılır. Preview her zaman test modundadır. Doğrudan arama ve WhatsApp bağlantıları için `CONTACT_PHONE` değerini uluslararası biçimde tanımlayın (ör. `+905550000000`). WhatsApp için ayrı bir numara kullanılacaksa `CONTACT_WHATSAPP` yazın. +90 530 359 40 34 yalnızca giriş kodu gönderir ve gelen mesajları okunmaz, bu yüzden bu numaraya WhatsApp bağlantısı verilmez. Ortam değişkeni eklendiğinde yeniden dağıtım gerekir.
 
 ## Arama ve reklam açılış sayfaları
 
