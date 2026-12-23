@@ -17,13 +17,13 @@ const paymentSteps = [
 ];
 // Gizli deneme bağlantısı (/kayitol?deneme=…): sunucudaki 300 TL'lik deneme planı. Anahtarı sunucu denetler; yanlışsa ödeme başlamaz.
 const trialFee = 300;
-const serviceKinds = { google: "google_ads", meta: "meta_ads" };
+const serviceKinds = { google: "google_ads", meta: "meta_ads", both: "google_meta" };
 
 function PackageStep({ plans, selectedPlan, ready, onSelect, onContinue }) {
   return (
     <fieldset className={styles.packageFieldset}>
       <legend className="visually-hidden">Aylık Hadi Konsol abonelikleri</legend>
-      <div className={styles.packages}>
+      <div className={plans.length > 2 ? `${styles.packages} ${styles.three}` : styles.packages}>
         {plans.map((plan) => (
           <label key={plan.id} className={styles.package}>
             <span className={styles.packageHeader}>
@@ -38,6 +38,7 @@ function PackageStep({ plans, selectedPlan, ready, onSelect, onContinue }) {
               />
             </span>
             <span className={styles.packageDescription}>{plan.description}</span>
+            {plan.saving > 0 && <span className={styles.packageDescription}>Ayrı ayrı almaya göre ayda {formatPrice(plan.saving)} daha az</span>}
             <span className={styles.packageFee}>
               <strong>{formatPrice(plan.fee)}</strong><span>/ ay</span>
             </span>
@@ -112,7 +113,9 @@ export default function SignupFlow() {
   const titleRef = useRef(null);
   const previousStep = useRef(0);
   const [trialKey, setTrialKey] = useState(null);
-  const plans = trialKey === null ? reportingPlans : reportingPlans.filter(({ id }) => id === "meta").map((item) => ({ ...item, fee: trialFee }));
+  // Sunucunun satmadığı paket gösterilmez.
+  const onSale = reportingPlans.filter(({ id }) => id !== "both" || payment?.plans?.includes(serviceKinds.both));
+  const plans = trialKey === null ? onSale : reportingPlans.filter(({ id }) => id === "meta").map((item) => ({ ...item, fee: trialFee }));
   const plan = plans.find(({ id }) => id === planId);
 
   async function saveSignup() {

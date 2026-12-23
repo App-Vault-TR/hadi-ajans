@@ -221,6 +221,7 @@ nav a:hover { color: var(--ink); background: var(--warm); }
 .section-heading p { margin-top: .7rem; color: var(--muted); }
 #fiyatlar .section-heading { text-align: center; }
 .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+@media (min-width: 1000px) { .price-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .price-card {
   border: 1px solid var(--line);
   border-radius: 1.75rem;

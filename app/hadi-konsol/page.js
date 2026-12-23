@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from "../site-sections";
 
 export const metadata = pageMetadata({
   title: "Hadi Konsol | Reklam Raporlama Yazılımı",
-  description: "Hadi Konsol ile Google Ads veya Meta kampanyalarınızın harcama, tıklama ve talep verilerini panelde takip edin. Aylık abonelik planlarını inceleyin.",
+  description: "Hadi Konsol ile Google Ads ve Meta kampanyalarınızın harcama, tıklama ve talep verilerini panelde takip edin. Aylık abonelik planlarını inceleyin.",
   path: "/hadi-konsol",
 });
 
@@ -24,13 +24,14 @@ export default function HadiKonsolPage() {
         <section className="shell section" id="konsol-planlari">
           <div className="section-heading">
             <h2>Aylık abonelik planları</h2>
-            <p>Planınız seçtiğiniz platformun raporlama paneline erişim sağlar. Fiyatlara vergiler dahildir. Ajans hizmetleri ve reklam harcaması ayrı planlanır.</p>
+            <p>Planınız seçtiğiniz platformların raporlama paneline erişim sağlar. Fiyatlara vergiler dahildir. Ajans hizmetleri ve reklam harcaması ayrı planlanır.</p>
           </div>
-          <div className="price-grid">
+          <div className="price-grid price-grid-three">
             {reportingPlans.map((plan) => (
               <article className="price-card" key={plan.id}>
                 <h3>{plan.name}</h3>
                 <p>{plan.description}</p>
+                {plan.saving > 0 && <p>Ayrı ayrı almaya göre ayda {formatPrice(plan.saving)} daha az.</p>}
                 <div className="price-total">
                   <span className="price-amount">{formatPrice(plan.fee)}</span>
                   <span className="price-period">/ ay</span>

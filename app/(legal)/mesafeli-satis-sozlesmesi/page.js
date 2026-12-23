@@ -41,7 +41,8 @@ export default function DistanceContractPage() {
       <section>
         <h2>4. Hizmet</h2>
         <p>
-          Abone, satın aldığı pakete göre Google Ads veya Meta kampanyalarının harcama, tıklama ve talep verilerini panelde görür.
+          Abone, satın aldığı pakete göre Google Ads kampanyalarının, Meta kampanyalarının veya ikisinin harcama, tıklama ve talep verilerini panelde görür.
+          Google Ads ve Meta paketi tek aboneliktir, sona ermesi iki raporu birlikte kapsar.
           Panel erişimi ödemeden sonra {openingTime()} içinde açılır. Raporlar, reklam hesabı panele bağlandıktan sonra görünür.
           Erişim bu sürede açılmazsa abone sözleşmeyi feshedebilir ve ödediği tutarın tamamı iade edilir.
         </p>

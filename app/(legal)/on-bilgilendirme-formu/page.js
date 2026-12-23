@@ -23,7 +23,8 @@ export default function PreInformationPage() {
         <h2>2. Hizmetin temel nitelikleri</h2>
         <p>
           Hadi Konsol, reklam kampanyalarınızın harcama, tıklama ve talep verilerini internet üzerinden gösteren bir raporlama panelidir.
-          Seçtiğiniz pakete göre Google Ads veya Meta (Instagram ve Facebook) verilerini görürsünüz. Her paket ayrı bir aboneliktir.
+          Seçtiğiniz pakete göre Google Ads verilerini, Meta (Instagram ve Facebook) verilerini veya ikisini birlikte görürsünüz. Her paket ayrı bir aboneliktir.
+          Google Ads ve Meta paketi tek aboneliktir: tek ödeme alınır, iptal veya cayma iki raporu birlikte kapsar.
         </p>
         <p>
           Reklam yönetimi, reklam bütçesi, web sitesi ve diğer ajans hizmetleri aboneliğe dahil değildir.
