@@ -15,14 +15,16 @@ const paymentSteps = [
   { label: "Bilgiler", heading: "Fatura ve hesap bilgileri" },
   { label: "Ödeme", heading: "Kartla ödeme" },
 ];
+// Gizli deneme bağlantısı (/kayitol?deneme=…): sunucudaki 300 TL'lik deneme planı. Anahtarı sunucu denetler; yanlışsa ödeme başlamaz.
+const trialFee = 300;
 const serviceKinds = { google: "google_ads", meta: "meta_ads" };
 
-function PackageStep({ selectedPlan, ready, onSelect, onContinue }) {
+function PackageStep({ plans, selectedPlan, ready, onSelect, onContinue }) {
   return (
     <fieldset className={styles.packageFieldset}>
       <legend className="visually-hidden">Aylık Hadi Konsol abonelikleri</legend>
       <div className={styles.packages}>
-        {reportingPlans.map((plan) => (
+        {plans.map((plan) => (
           <label key={plan.id} className={styles.package}>
             <span className={styles.packageHeader}>
               <span id={`signup-package-${plan.id}`} className={styles.packageName}>{plan.name}</span>
@@ -109,7 +111,9 @@ export default function SignupFlow() {
   const [error, setError] = useState("");
   const titleRef = useRef(null);
   const previousStep = useRef(0);
-  const plan = reportingPlans.find(({ id }) => id === planId);
+  const [trialKey, setTrialKey] = useState(null);
+  const plans = trialKey === null ? reportingPlans : reportingPlans.filter(({ id }) => id === "meta").map((item) => ({ ...item, fee: trialFee }));
+  const plan = plans.find(({ id }) => id === planId);
 
   async function saveSignup() {
     if (busy) return;
@@ -157,6 +161,7 @@ export default function SignupFlow() {
           plan: serviceKinds[planId],
           shownAmountKurus: plan.fee * 100,
           termsVersion: payment.termsVersion,
+          ...(trialKey !== null && { trialKey }),
         }),
       });
       const result = await response.json();
@@ -175,6 +180,7 @@ export default function SignupFlow() {
 
   useEffect(() => {
     let current = true;
+    setTrialKey(new URLSearchParams(window.location.search).get("deneme"));
     fetch("/musteripaneli/api/m/subscriptions/config")
       .then((response) => (response.ok ? response.json() : { enabled: false }))
       .catch(() => ({ enabled: false }))
@@ -197,6 +203,7 @@ export default function SignupFlow() {
       <div className={styles.intro}>
         <h1>Hadi Konsol Aboneliği</h1>
         {payment && !payable && <p className={styles.demoNotice}><strong>Abonelik başvurusu</strong> Bilgilerinizi bırakın, ekibimiz size ulaşsın. Bu adımda ödeme alınmaz.</p>}
+        {payable && trialKey !== null && <p className={styles.demoNotice}><strong>Deneme bağlantısı</strong> Kartınızdan gerçekten {formatPrice(trialFee)} çekilir. Deneme bitince aboneliği iptal edin.</p>}
         {payable && payment.sandbox && <p className={styles.demoNotice}><strong>Test ortamı</strong> Gerçek ödeme alınmaz. Yalnızca iyzico test kartlarını kullanın.</p>}
       </div>
       <ol className={styles.steps} aria-label="Abonelik adımları">
@@ -209,7 +216,7 @@ export default function SignupFlow() {
       <div className={step === 0 ? undefined : styles.columns}>
         <section className={styles.surface} aria-labelledby="signup-step-title">
           <h2 id="signup-step-title" ref={titleRef} tabIndex={-1} className={styles.stepTitle}>{flowSteps[step].heading}</h2>
-          {step === 0 && <PackageStep selectedPlan={planId} ready={payment !== null} onSelect={setPlanId} onContinue={() => setStep(1)} />}
+          {step === 0 && <PackageStep plans={plans} selectedPlan={planId} ready={payment !== null} onSelect={setPlanId} onContinue={() => setStep(1)} />}
           {payable && step === 1 && (
             <BillingStep
               plan={plan}
