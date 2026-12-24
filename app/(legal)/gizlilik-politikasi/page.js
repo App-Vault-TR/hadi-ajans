@@ -81,10 +81,9 @@ export default function PrivacyPage() {
         <h2>Verilerin paylaşılması ve yurt dışına aktarım</h2>
         <p>
           Site istekleri Vercel’in barındırma altyapısından geçer. Aranma formu açık olduğunda form bilgileri, talebi ekibimize iletmek için Resend ve e-posta altyapısı üzerinden işlenir.
-          Abonelik ödemenizle ilgili bildirimler de e-posta adresinize Resend üzerinden gönderilir.
           Hadi Konsol’un barındırma, veritabanı ve oturum hizmetleri Vercel, Neon ve Upstash altyapısında, Almanya’nın Frankfurt kentindeki sunucularda çalışır.
           Kartla ödemede abonelik ve fatura bilgileriniz ödeme kuruluşu iyzico’ya (iyzi Ödeme ve Elektronik Para Hizmetleri A.Ş.) aktarılır.
-          Panel giriş kodunu iletmek için telefon numaranız WhatsApp’ın altyapısına gönderilir. Reklam verileri Google ve Meta’dan alınır.
+          Panel giriş kodunu ve abonelik ödemenizle ilgili bildirimleri iletmek için telefon numaranız ve mesajın içeriği WhatsApp’ın altyapısına gönderilir. Reklam verileri Google ve Meta’dan alınır.
           Yazılım ve teknik destek hizmeti aldığımız sağlayıcılar, yalnızca görevlerinin gerektirdiği ölçüde bu verilere erişebilir.
         </p>
         <p>
