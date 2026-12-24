@@ -97,7 +97,7 @@ export function BillingStep({ plan, details, onChange, onBack, onContinue, busy,
 }
 
 /** iyzico'nun ödeme formu. Kart bilgisi doğrudan iyzico'ya gider; bu sayfa ve Hadi Konsol görmez. */
-export function PaymentStep({ content, onBack }) {
+export function PaymentStep({ content, onBack, backLabel = "Bilgilere dön" }) {
   const holder = useRef(null);
 
   useEffect(() => {
@@ -123,7 +123,7 @@ export function PaymentStep({ content, onBack }) {
       <div id="iyzipay-checkout-form" className="responsive" />
       <div ref={holder} />
       <div className={styles.actions}>
-        <button type="button" className="button button-outline" onClick={onBack}>Bilgilere dön</button>
+        <button type="button" className="button button-outline" onClick={onBack}>{backLabel}</button>
       </div>
     </>
   );
