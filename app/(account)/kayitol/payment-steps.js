@@ -52,7 +52,7 @@ export function BillingStep({ plan, details, onChange, onBack, onContinue, busy,
         <Field label="Cep telefonu numarası" type="tel" autoComplete="tel" placeholder="05XX XXX XX XX" maxLength={26} hint="Panele bu numaraya gelen WhatsApp koduyla girersiniz." {...text("phone")} />
         <Field label="E-posta adresi" type="email" autoComplete="email" placeholder="ornek@eposta.com" maxLength={254} {...text("email")} />
       </div>
-      <Field label="T.C. kimlik numarası" inputMode="numeric" autoComplete="off" pattern="[0-9]{11}" maxLength={11} hint="Ödeme kuruluşu iyzico istiyor. Biz saklamıyoruz." {...text("identityNumber")} />
+      <Field label="T.C. kimlik numarası" inputMode="numeric" autoComplete="off" pattern="[0-9]{11}" maxLength={11} hint="T.C. kimlik numarası, ödeme kuruluşu tarafından istenmektedir." {...text("identityNumber")} />
 
       <fieldset className={styles.billing} disabled={busy}>
         <legend>Fatura türü</legend>
