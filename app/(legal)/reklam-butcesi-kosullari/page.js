@@ -55,13 +55,13 @@ export default function BudgetTermsPage() {
 
       <section id="baslangic">
         <h2>6. Reklamların başlaması</h2>
-        <p>Ödemeniz {terms.holdDays} gün bekletilir. Bu süre dolduktan sonra bütçeniz reklam hesabınıza tanımlanır ve reklamlarınız başlatılır. Platformun reklam incelemesi yayını ayrıca geciktirebilir.</p>
+        <p>Ödemeniz {terms.holdDays} gün bekletilir. Bu süre dolduktan sonra bütçeniz reklamlarınıza tanımlanır ve reklamlarınız başlatılır. Platformun reklam incelemesi yayını ayrıca geciktirebilir.</p>
       </section>
 
       <section id="iade">
         <h2>7. İade</h2>
         <p>Ödemeden sonraki {terms.holdDays} gün içinde, gerekçe göstermeden iade isteyebilirsiniz. Panelde <a href="/musteripaneli/reklam-butcesi">Reklam bütçesi</a> sayfasında ödemenin altındaki “İade iste” düğmesini kullanın veya <a href={`mailto:${company.email}`}>{company.email}</a> adresine yazın. KDV dahil ödediğiniz tutarın tamamı, en geç 14 gün içinde ödemede kullandığınız karta iade edilir.</p>
-        <p>Süre dolduktan sonra bütçe reklam hesabınıza tanımlandığında, platformda harcanan tutar iade edilmez. Henüz harcanmamış tutar için {company.email} adresine yazabilirsiniz. Harcanmayan bütçe, talebinizin ulaştığı gün reklamlar durdurulup kalan tutar belirlendikten sonra iade edilir.</p>
+        <p>Süre dolduktan sonra bütçe reklamlarınıza tanımlandığında, platformda harcanan tutar iade edilmez. Henüz harcanmamış tutar için {company.email} adresine yazabilirsiniz. Harcanmayan bütçe, talebinizin ulaştığı gün reklamlar durdurulup kalan tutar belirlendikten sonra iade edilir.</p>
         <p>Hatalı veya mükerrer ödemeler süreye bakılmaksızın iade edilir. İadenin kartınıza yansıması bankanıza göre birkaç gün sürebilir.</p>
       </section>
 

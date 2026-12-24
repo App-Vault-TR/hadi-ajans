@@ -68,6 +68,9 @@ export default function DistanceContractPage() {
           Aylık ödeme alınamazsa aboneye e-posta veya telefonla bilgi verilir. Ödenmiş dönem bittikten sonra ödeme yapılana kadar panel erişimi durdurulabilir.
           Kullanılmayan dönem için bedel istenmez. Gecikme faizi uygulanmaz.
         </p>
+        <p>
+          Ödeme alınamadığı için panel erişimi durdurulursa abonenin reklamları da durdurulur. Bütçenin harcanmayan kısmı aboneye aittir; ödeme yapılınca reklamlar yeniden başlatılır, abone isterse kalan tutar iade edilir.
+        </p>
       </section>
 
       <section>
