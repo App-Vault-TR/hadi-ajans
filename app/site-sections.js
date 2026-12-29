@@ -2,7 +2,7 @@ import Image from "next/image";
 import { CallbackForm } from "./callback-form";
 import { PaymentLogos } from "./payment-logos";
 import { callbackMode, contactAction, contactPhone, contactPhoneLabel, hasCallback, whatsappUrl } from "../lib/callback-mode";
-import { legalReady } from "../lib/company";
+import { company, legalReady } from "../lib/company";
 
 export function Icon({ name, size = 22 }) {
   const paths = {
@@ -79,6 +79,8 @@ export function SiteFooter({ servicePage = false, callbackHref = "#aranma" }) {
         <PaymentLogos />
         <a className="footer-credit" href="https://sellfmedia.com/">by sellfmedia.com</a>
       </div>
+      {/* WhatsApp görünen adı için: markanın hangi şirkete ait olduğu her sayfada yazılı metin olarak görünmeli. */}
+      <p className="footer-company">© 2026 Hadi Ajans. Hadi Ajans markası {company.title} tarafından işletilir.</p>
     </footer>
   );
 }
