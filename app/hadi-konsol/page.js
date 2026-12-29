@@ -24,7 +24,7 @@ export default function HadiKonsolPage() {
         <section className="shell section" id="konsol-planlari">
           <div className="section-heading">
             <h2>Aylık abonelik planları</h2>
-            <p>Planınız seçtiğiniz platformların raporlama paneline erişim sağlar. Fiyatlara vergiler dahildir. Ajans hizmetleri ve reklam harcaması ayrı planlanır.</p>
+            <p>Planınız seçtiğiniz platformdaki reklam kurulumu, günlük yönetim ve raporlama paneline erişimi kapsar. Fiyatlara vergiler dahildir. Reklam bütçesi ve diğer hizmetler ayrı planlanır.</p>
           </div>
           <div className="price-grid price-grid-three">
             {reportingPlans.map((plan) => (
@@ -45,7 +45,7 @@ export default function HadiKonsolPage() {
         <section className="shell section" id="iade-kosullari">
           <div className="section-heading">
             <h2>İptal ve iade</h2>
-            <p>Aboneliğinizi istediğiniz zaman iptal edebilir, ilk 14 gün içinde cayarak ödemenizin tamamını geri alabilirsiniz.</p>
+            <p>Aboneliğinizi istediğiniz zaman iptal edebilir, ilk 14 gün içinde cayarak ödemenizin tamamını geri alabilirsiniz. Reklam yayına başladıktan sonraki ilk 30 günde reklamdan gelen hiçbir gerçek müşteri araması olmazsa ilk 30 günün hizmet bedeli iade edilir; reklam bütçesi hariçtir.</p>
           </div>
           <a className="text-link" href="/iade-politikasi">İptal ve iade koşullarını görün</a>
         </section>

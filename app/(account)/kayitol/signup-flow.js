@@ -22,7 +22,7 @@ const serviceKinds = { google: "google_ads", meta: "meta_ads", both: "google_met
 function PackageStep({ plans, selectedPlan, ready, onSelect, onContinue }) {
   return (
     <fieldset className={styles.packageFieldset}>
-      <legend className="visually-hidden">Aylık Hadi Konsol abonelikleri</legend>
+      <legend className="visually-hidden">Aylık Hadi Ajans abonelikleri</legend>
       <div className={plans.length > 2 ? `${styles.packages} ${styles.three}` : styles.packages}>
         {plans.map((plan) => (
           <label key={plan.id} className={styles.package}>
@@ -45,7 +45,7 @@ function PackageStep({ plans, selectedPlan, ready, onSelect, onContinue }) {
           </label>
         ))}
       </div>
-      <p className={styles.note}>Fiyatlara vergiler dahildir. Abonelik Hadi Konsol erişimini kapsar. Reklam bütçesi ve ajans hizmetleri ayrı planlanır.</p>
+      <p className={styles.note}>Fiyatlara vergiler dahildir. Seçilen platformda reklam kurulumu, yönetimi ve Hadi Konsol erişimi dahildir. Reklam bütçesi ayrıca yüklenir. <a href="/iade-politikasi#arama-garantisi" target="_blank" rel="noopener">İlk 30 gün hizmet bedeli iade garantisi</a> koşullarını inceleyin.</p>
       <div className={styles.actions}>
         <button type="button" className="button button-orange" disabled={!selectedPlan || !ready} onClick={onContinue}>Devam et</button>
       </div>
@@ -204,7 +204,7 @@ export default function SignupFlow() {
   return (
     <div className={styles.flow}>
       <div className={styles.intro}>
-        <h1>Hadi Konsol Aboneliği</h1>
+        <h1>Hadi Ajans Aboneliği</h1>
         {payment && !payable && <p className={styles.demoNotice}><strong>Abonelik başvurusu</strong> Bilgilerinizi bırakın, ekibimiz size ulaşsın. Bu adımda ödeme alınmaz.</p>}
         {payable && trialKey !== null && <p className={styles.demoNotice}><strong>Deneme bağlantısı</strong> Kartınızdan gerçekten {formatPrice(trialFee)} çekilir. Deneme bitince aboneliği iptal edin.</p>}
         {payable && payment.sandbox && <p className={styles.demoNotice}><strong>Test ortamı</strong> Gerçek ödeme alınmaz. Yalnızca iyzico test kartlarını kullanın.</p>}
@@ -255,7 +255,7 @@ export default function SignupFlow() {
             <h2 id="signup-summary-title">Paket özeti</h2>
             <p><strong>{plan.name}</strong></p>
             <dl>
-              <div><dt>Aylık abonelik · Vergiler dahil</dt><dd>{formatPrice(plan.fee)}</dd></div>
+              <div><dt>Aylık hizmet bedeli · Vergiler dahil</dt><dd>{formatPrice(plan.fee)}</dd></div>
             </dl>
             {(payable || step === 1) && <button type="button" className={styles.edit} disabled={busy} onClick={() => { setError(""); setStep(0); }}>Paketi değiştir</button>}
           </aside>

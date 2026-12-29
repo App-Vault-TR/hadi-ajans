@@ -25,7 +25,7 @@ export default function DistanceContractPage() {
       <section>
         <h2>2. Konu</h2>
         <p>
-          Bu sözleşme, abonenin hadiajans.com üzerinden satın aldığı Hadi Konsol raporlama paneli aboneliğinin koşullarını düzenler.
+          Bu sözleşme, abonenin hadiajans.com üzerinden satın aldığı Hadi Ajans reklam yönetimi ve Hadi Konsol raporlama paneli aboneliğinin koşullarını düzenler.
           <a href="/on-bilgilendirme-formu"> Ön bilgilendirme formu</a> ve <a href="/iade-politikasi">İptal ve İade Politikası</a> sözleşmenin parçasıdır.
         </p>
       </section>
@@ -41,14 +41,17 @@ export default function DistanceContractPage() {
       <section>
         <h2>4. Hizmet</h2>
         <p>
-          Abone, satın aldığı pakete göre Google Ads kampanyalarının, Meta kampanyalarının veya ikisinin harcama, tıklama ve talep verilerini panelde görür.
-          Google Ads ve Meta paketi tek aboneliktir, sona ermesi iki raporu birlikte kapsar.
-          Panel erişimi ödemeden sonra {openingTime()} içinde açılır. Raporlar, reklam hesabı panele bağlandıktan sonra görünür.
+          Abonelik, satın alınan pakete göre Google Ads, Meta veya her iki platformda reklamların hazırlanmasını, kurulmasını, günlük takibini ve yönetimini, ayrıca Hadi Konsol üzerinden harcama, tıklama ve ölçülebilen talep verilerinin raporlanmasını kapsar.
+          Google Ads ve Meta paketi tek aboneliktir, sona ermesi iki hizmeti birlikte kapsar.
+          Panel erişimi ödemeden sonra ekibimiz tarafından {openingTime()} içinde açılır. Raporlar, reklam hesabı panele bağlandıktan sonra görünür.
           Erişim bu sürede açılmazsa abone sözleşmeyi feshedebilir ve ödediği tutarın tamamı iade edilir.
         </p>
         <p>
           Veriler Google ve Meta’dan alınır. Hadi Ajans bu platformların kesinti, gecikme ve veri düzeltmelerinden sorumlu değildir, ancak bunlar giderildiğinde paneli günceller.
-          Abonelik belirli bir reklam sonucunu taahhüt etmez. Reklam yönetimi, reklam bütçesi ve diğer ajans hizmetleri aboneliğe dahil değildir.
+          Belirli bir satış veya müşteri sayısı taahhüt edilmez. Aşağıdaki koşullu hizmet bedeli iade garantisi saklıdır. Reklam bütçesi, web sitesi, prodüksiyon ve diğer ajans hizmetleri aboneliğe dahil değildir.
+        </p>
+        <p>Abone reklam bütçesini panelden ayrıca yükler. Ödeme 7 gün bekletilir, ardından ekibimiz bütçeyi reklam hesabına tanımlayıp reklamları başlatır. Platform incelemesi yayını ayrıca geciktirebilir. <a href="/reklam-butcesi-kosullari">Reklam Bütçesi Koşulları</a> uygulanır.</p>
+        <p>Reklamın yayına başladığı tarihten itibaren ilk 30 gün içinde reklamdan kaynaklanan hiçbir gerçek müşteri araması alınmazsa ilk 30 günün hizmet bedeli iade edilir. Telefon bağlantısına tıklanması tek başına gerçek müşteri araması sayılmaz. Reklam bütçesi bu hizmet bedeli iade garantisine dahil değildir. <a href="/iade-politikasi#arama-garantisi">İptal ve İade Politikası</a> bu garantinin ve başvuru yolunun ayrıntılarını düzenler.
         </p>
       </section>
 

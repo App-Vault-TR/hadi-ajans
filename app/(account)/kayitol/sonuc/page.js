@@ -5,7 +5,7 @@ export const metadata = { title: "Ödeme Sonucu | Hadi Ajans" };
 const results = {
   basarili: {
     heading: "Ödemeniz alındı",
-    text: "Aboneliğiniz başladı. Ekibimiz reklam hesabınızı panele bağlayınca cep telefonu numaranızla giriş yapabilirsiniz.",
+    text: "Aboneliğiniz başladı. Ekibimiz panel erişiminizi en geç 1 iş günü içinde açacak. Cep telefonu numaranızla giriş yapıp reklam bütçenizi ayrıca yükleyebilirsiniz. Bütçeniz 7 gün sonra reklam hesabınıza ekibimiz tarafından tanımlanır.",
     note: "Sözleşmenizin örneğini indirip saklayın. Bu tarayıcıda 24 saat, sonrasında müşteri panelindeki Abonelik sayfasında bulabilirsiniz.",
     action: { href: "/musteripaneli/api/m/subscriptions/contract", label: "Sözleşmenizi indirin (PDF)" },
     home: true,

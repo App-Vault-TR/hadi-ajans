@@ -26,9 +26,9 @@ export default function BudgetTermsPage() {
 
       <section id="hizmet">
         <h2>2. Hizmetin konusu</h2>
-        <p>Ödediğiniz reklam bütçesi, işletmeniz adına seçtiğiniz platformda (Google Ads veya Meta) reklam yayınlamak için kullanılır. Reklamların hazırlanması ve yönetimi, Hadi Ajans ile aranızdaki hizmet ilişkisine göre yürütülür.</p>
+        <p>Ödediğiniz reklam bütçesi, işletmeniz adına seçtiğiniz platformda (Google Ads veya Meta) reklam yayınlamak için kullanılır. Reklamların hazırlanması ve yönetimi, seçtiğiniz Hadi Ajans aboneliğinin kapsamına göre ekibimiz tarafından yürütülür.</p>
         <p>Reklam bütçesi yalnızca işletmenizin reklamlarında kullanılır. Başka bir ödemede kullanılamaz, başkasına devredilemez ve faiz getirmez.</p>
-        <p>Reklamların göstereceği sonuç platformların işleyişine, rekabete ve hedeflemeye göre değişir. Belirli bir arama, mesaj veya satış sayısı taahhüt edilmez.</p>
+        <p>Reklamların göstereceği sonuç platformların işleyişine, rekabete ve hedeflemeye göre değişir. Belirli bir arama, mesaj veya satış sayısı taahhüt edilmez. İlk 30 gün için koşullu hizmet bedeli iade garantisi <a href="/iade-politikasi#arama-garantisi">İptal ve İade Politikası</a>’nda açıklanır; reklam bütçesi bu garantiye dahil değildir.</p>
       </section>
 
       <section id="tutar">
@@ -55,7 +55,7 @@ export default function BudgetTermsPage() {
 
       <section id="baslangic">
         <h2>6. Reklamların başlaması</h2>
-        <p>Ödemeniz {terms.holdDays} gün bekletilir. Bu süre dolduktan sonra bütçeniz reklamlarınıza tanımlanır ve reklamlarınız başlatılır. Platformun reklam incelemesi yayını ayrıca geciktirebilir.</p>
+        <p>Ödemeniz {terms.holdDays} gün bekletilir. Bu süre dolduktan sonra ekibimiz bütçenizi reklam hesabınıza tanımlar ve reklamınızı başlatır. Platformun reklam incelemesi yayını ayrıca geciktirebilir.</p>
       </section>
 
       <section id="iade">

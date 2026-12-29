@@ -23,7 +23,7 @@ export function PlanPrices() {
   return (
     <ul>
       {reportingPlans.map((plan) => (
-        <li key={plan.id}>{plan.name} raporlama: her ay <strong>{formatPrice(plan.fee)}</strong>, vergiler dahil</li>
+        <li key={plan.id}>{plan.name} raporlama: her ay <strong>{formatPrice(plan.fee)}</strong>, vergiler dahil. Seçilen platformda reklam kurulumu, günlük yönetim ve Hadi Konsol erişimi dahildir.</li>
       ))}
     </ul>
   );

@@ -2,7 +2,7 @@ import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
   title: "İptal ve İade Politikası | Hadi Ajans",
-  description: "Hadi Konsol aboneliğinin iptali, 14 günlük cayma hakkı ve ödemenin iadesi hakkında bilgi.",
+  description: "Hadi Ajans aboneliğinin iptali, 14 günlük cayma hakkı ve 30 günlük hizmet bedeli iade garantisi hakkında bilgi.",
   path: "/iade-politikasi",
 });
 
@@ -10,9 +10,9 @@ export default function RefundPolicyPage() {
   return (
     <>
       <h1>İptal ve İade Politikası</h1>
-      <p className="legal-updated">Son güncelleme <time dateTime="2026-12-17">17 Aralık 2026</time></p>
+      <p className="legal-updated">Son güncelleme <time dateTime="2026-12-29">29 Aralık 2026</time></p>
       <p>
-        Bu sayfa, hadiajans.com üzerinden kartla satın alınan Hadi Konsol abonelikleri için geçerlidir.
+        Bu sayfa, hadiajans.com üzerinden kartla satın alınan Hadi Ajans reklam yönetimi ve Hadi Konsol abonelikleri için geçerlidir.
         Satıcı, Hadi Ajans markasını işleten Konuk Reklam Pazarlama ve Ticaret Limited Şirketi’dir. Kart ödemeleri iyzico altyapısıyla alınır.
       </p>
 
@@ -45,6 +45,12 @@ export default function RefundPolicyPage() {
         <p>Panelden yapılan iptal yalnızca sonraki ödemeleri durdurur. Ödemenizin tamamını geri almak istiyorsanız cayma talebinizi ayrıca e-postayla iletin.</p>
       </section>
 
+      <section id="arama-garantisi">
+        <h2>İlk 30 gün hizmet bedeli iade garantisi</h2>
+        <p>Reklamın yayına başladığı tarihten itibaren ilk 30 gün içinde reklamdan kaynaklanan hiçbir gerçek müşteri araması alınmazsa ilk 30 günün hizmet bedelini iade ederiz. Telefon bağlantısına tıklanması tek başına gerçek müşteri araması sayılmaz.</p>
+        <p>Bu garanti yalnızca hizmet bedelini kapsar; reklam bütçesini kapsamaz. Garanti süresi abonelik veya bütçe ödeme tarihinde değil, reklamın fiilen yayına başladığı tarihte başlar. Talebinizi <a href="mailto:team@sellfmedia.com">team@sellfmedia.com</a> adresine yazabilir veya iletişim numaramızdan bize ulaşabilirsiniz. Mevzuattan doğan haklarınız ve harcanmayan reklam bütçesinin iade koşulları saklıdır.</p>
+      </section>
+
       <section id="diger-iadeler">
         <h2>Hatalı ödemeler ve diğer haklar</h2>
         <p>
@@ -63,8 +69,8 @@ export default function RefundPolicyPage() {
       <section id="kapsam">
         <h2>Reklam bütçesi ve ajans hizmetleri</h2>
         <p>
-          Reklam bütçesi, reklam yönetimi, web sitesi ve diğer ajans hizmetleri Hadi Konsol aboneliğine dahil değildir.
-          Bu hizmetlerin ödeme, iptal ve iade koşulları ilgili teklif veya hizmet sözleşmesinde yer alır.
+          Seçilen platformda reklam kurulumu, günlük yönetim ve Hadi Konsol erişimi abonelik kapsamındadır. Reklam bütçesi, web sitesi, prodüksiyon ve diğer ajans hizmetleri ayrı bedellendirilir.
+          Reklam bütçesinin ödeme ve iade koşulları <a href="/reklam-butcesi-kosullari">Reklam Bütçesi Koşulları</a> sayfasında, diğer hizmetlerin koşulları ilgili teklif veya hizmet sözleşmesinde yer alır.
         </p>
       </section>
 

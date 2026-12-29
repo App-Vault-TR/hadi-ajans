@@ -84,7 +84,7 @@ export function BillingStep({ plan, details, onChange, onBack, onContinue, busy,
         <span><a href="/mesafeli-satis-sozlesmesi" target="_blank" rel="noopener">Mesafeli satış sözleşmesini</a> okudum ve onaylıyorum.</span>
       </label>
       <p className={styles.note}>
-        Kartınızdan her ay {formatPrice(plan.fee)} otomatik alınır. Aboneliğinizi müşteri panelinden istediğiniz zaman iptal edebilirsiniz.{" "}
+        Kartınızdan her ay {formatPrice(plan.fee)} hizmet bedeli otomatik alınır. Reklam bütçesi ayrıdır. Panel erişiminiz ödemeden sonra en geç 1 iş günü içinde açılır. Aboneliğinizi müşteri panelinden istediğiniz zaman iptal edebilirsiniz.{" "}
         <a href="/gizlilik-politikasi#abonelik-basvurusu">Bilgilerinizin nasıl işlendiğini öğrenin.</a>
       </p>
       {error && <p className={styles.error} role="alert">{error}</p>}

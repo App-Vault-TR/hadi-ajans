@@ -11,7 +11,7 @@ export default function PreInformationPage() {
     <>
       <h1>Ön Bilgilendirme Formu</h1>
       <VersionNote />
-      <p>Bu form, Hadi Konsol aboneliğini satın almadan önce bilmeniz gerekenleri içerir. Ödemeden önce okuyup onaylamanız istenir.</p>
+      <p>Bu form, Hadi Ajans reklam yönetimi ve Hadi Konsol aboneliğini satın almadan önce bilmeniz gerekenleri içerir. Ödemeden önce okuyup onaylamanız istenir.</p>
 
       <section>
         <h2>1. Satıcı</h2>
@@ -22,14 +22,15 @@ export default function PreInformationPage() {
       <section>
         <h2>2. Hizmetin temel nitelikleri</h2>
         <p>
-          Hadi Konsol, reklam kampanyalarınızın harcama, tıklama ve talep verilerini internet üzerinden gösteren bir raporlama panelidir.
-          Seçtiğiniz pakete göre Google Ads verilerini, Meta (Instagram ve Facebook) verilerini veya ikisini birlikte görürsünüz. Her paket ayrı bir aboneliktir.
-          Google Ads ve Meta paketi tek aboneliktir: tek ödeme alınır, iptal veya cayma iki raporu birlikte kapsar.
+          Abonelik, seçtiğiniz platformda (Google Ads, Meta veya her ikisi) reklamların hazırlanması, kurulması, günlük takibi ve yönetimi ile Hadi Konsol raporlama paneline erişimi kapsar. Panelde harcamayı ve ölçülebilen tıklama ve talepleri görürsünüz.
+          Google Ads ve Meta paketi tek aboneliktir: tek ödeme alınır, iptal veya cayma iki hizmeti birlikte kapsar.
         </p>
         <p>
-          Reklam yönetimi, reklam bütçesi, web sitesi ve diğer ajans hizmetleri aboneliğe dahil değildir.
+          Reklam bütçesi, web sitesi, prodüksiyon ve diğer ajans hizmetleri abonelik bedeline dahil değildir. Reklam bütçesi ayrıca yüklenir.
           Veriler Google ve Meta’dan alınır. Bu platformlardaki gecikme ve düzeltmeler paneldeki rakamlara yansıyabilir.
-          Abonelik, belirli bir reklam sonucunu taahhüt etmez.
+          Belirli bir satış veya müşteri sayısı taahhüt edilmez. Aşağıdaki koşullu hizmet bedeli iade garantisi saklıdır.
+        </p>
+        <p>Reklamın yayına başladığı tarihten itibaren ilk 30 gün içinde reklamdan kaynaklanan hiçbir gerçek müşteri araması alınmazsa ilk 30 günün hizmet bedelini iade ederiz. Telefon bağlantısına tıklanması tek başına gerçek müşteri araması sayılmaz. Reklam bütçesi bu hizmet bedeli iade garantisine dahil değildir. Ayrıntılar <a href="/iade-politikasi#arama-garantisi">İptal ve İade Politikası</a> sayfasındadır.
         </p>
         <p>Paneli kullanmak için internet bağlantısı, güncel bir tarayıcı ve giriş kodunu alacağınız, WhatsApp kullanılan bir Türkiye cep telefonu numarası gerekir.</p>
       </section>
@@ -38,7 +39,7 @@ export default function PreInformationPage() {
         <h2>3. Toplam fiyat ve ödeme</h2>
         <PlanPrices />
         <p>
-          Bu tutar her aylık dönem için ödeyeceğiniz toplam bedeldir. Ek ücret alınmaz.
+          Bu tutar her aylık dönem için seçilen reklam yönetimi ve panel hizmet bedelidir. Reklam bütçesi ve ayrıca talep ettiğiniz diğer hizmetler bu bedele dahil değildir.
           İlk ödeme satın alma sırasında, sonraki ödemeler her ay kayıtlı kartınızdan otomatik alınır.
         </p>
         <p>Ödeme yalnızca banka veya kredi kartıyla, iyzico altyapısı üzerinden yapılır. Kart bilgileriniz iyzico’da saklanır, bize iletilmez.</p>
@@ -48,7 +49,8 @@ export default function PreInformationPage() {
         <h2>4. Süre ve hizmetin başlaması</h2>
         <p>
           Abonelik belirsiz sürelidir, aylık dönemler hâlinde siz sona erdirene kadar sürer. Taahhüt ve asgari kullanım süresi yoktur.
-          Panel erişiminiz, ödemenizden sonra {openingTime()} içinde açılır. Raporlar, reklam hesabınız panele bağlandıktan sonra görünür.
+          Panel erişiminiz, ödemenizden sonra ekibimiz tarafından {openingTime()} içinde açılır. Raporlar, reklam hesabınız panele bağlandıktan sonra görünür.
+          Reklam bütçenizi panelden yükleyebilirsiniz. Ödeme 7 gün bekletilir; sonra ekibimiz bütçeyi reklam hesabınıza tanımlayıp reklamınızı hazırlayarak yayına alır. Platform incelemesi yayını ayrıca geciktirebilir. Ayrıntılar <a href="/reklam-butcesi-kosullari">Reklam Bütçesi Koşulları</a> sayfasındadır.
         </p>
       </section>
 
