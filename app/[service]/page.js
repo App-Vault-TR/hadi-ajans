@@ -53,8 +53,8 @@ export default async function ServicePage({ params }) {
               </div>
               {isAdService && (
                 <dl>
-                  <div><dt>Önerilen reklam bütçesi / ay</dt><dd>{mediaBudget}</dd></div>
-                  <div><dt>Tahmini toplam / ay</dt><dd>{estimatedTotal(page.fee)} TL</dd></div>
+                  <div><dt>Önerilen reklam bütçesi / ay (KDV dahil)</dt><dd>{mediaBudget}</dd></div>
+                  <div><dt>Tahmini toplam / ay (KDV dahil)</dt><dd>{estimatedTotal(page.fee)} TL</dd></div>
                 </dl>
               )}
             </article>

@@ -22,7 +22,7 @@ const organization = siteUrl && {
 const faqs = [
   {
     question: "Reklam bütçesi fiyata dahil mi?",
-    answer: `Yönetim ücretimiz ve reklam bütçesi ayrı. Her kanal için örnek bütçe aylık ${mediaBudget}. Kendi bütçenizi hizmet bölgenize ve iş hedefinize göre birlikte belirleriz.`,
+    answer: `Yönetim ücretimiz ve reklam bütçesi ayrı. Her kanal için KDV dahil örnek bütçe aylık ${mediaBudget}. Kendi bütçenizi hizmet bölgenize ve iş hedefinize göre birlikte belirleriz.`,
   },
   {
     question: "Küçük işletmem için Google reklamı mı, Instagram reklamı mı?",
@@ -53,11 +53,11 @@ function PriceCard({ plan }) {
       <p className="price-example">{plan.example}</p>
       <div className="price-total">
         <span className="price-amount">{estimatedTotal(plan.fee)} <small>TL</small></span>
-        <span className="price-period">/ ay · Tahmini toplam</span>
+        <span className="price-period">/ ay · Tahmini toplam (KDV dahil)</span>
       </div>
       <dl>
         <div><dt>Hadi Ajans yönetim ücreti</dt><dd>{formatPrice(plan.fee)}</dd></div>
-        <div><dt>Önerilen reklam bütçesi</dt><dd>{mediaBudget}</dd></div>
+        <div><dt>Önerilen reklam bütçesi (KDV dahil)</dt><dd>{mediaBudget}</dd></div>
       </dl>
       <div className="price-actions">
         {hasCallback && (
@@ -119,7 +119,7 @@ export default function Home() {
         <section className="section shell" id="fiyatlar">
           <div className="section-heading">
             <h2>Reklam yönetimi fiyatları</h2>
-            <p>Yönetim ücreti ve önerilen reklam bütçesi toplamını aşağıda görebilirsiniz.</p>
+            <p>Vergiler dahil yönetim ücreti ve önerilen reklam bütçesi toplamını aşağıda görebilirsiniz.</p>
           </div>
           <div className="price-grid">
             {packages.map((plan) => <PriceCard plan={plan} key={plan.id} />)}
