@@ -30,6 +30,22 @@ export default {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
       { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'" },
+      // Betik kısıtlaması önce yalnızca raporlar (hiçbir şeyi engellemez): ödeme adımında tarayıcı konsolunda uyarı çıkmazsa
+      // "Content-Security-Policy" olarak zorunlu yapılır. Site ile panel aynı adreste olduğu için dışarıdan gelen her betik
+      // giriş yapmış personel adına istek atabilir; izinli kaynaklar yalnızca site ve iyzico'dur.
+      { key: "Content-Security-Policy-Report-Only", value: [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' https://*.iyzipay.com https://*.iyzico.com",
+        "style-src 'self' 'unsafe-inline' https://*.iyzipay.com https://*.iyzico.com",
+        "img-src 'self' data: blob: https:",
+        "font-src 'self' data: https://*.iyzipay.com https://*.iyzico.com",
+        "connect-src 'self' https://*.iyzipay.com https://*.iyzico.com",
+        "frame-src https:",
+        "form-action 'self' https:",
+        "frame-ancestors 'none'",
+        "base-uri 'self'",
+        "object-src 'none'",
+      ].join("; ") },
     ];
     return [
       { source: "/((?!admin(?:/|$)|musteripaneli(?:/|$)).*)", headers: security },

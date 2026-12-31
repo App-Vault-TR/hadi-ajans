@@ -3,6 +3,29 @@ import { interestOptions } from "../../../lib/packages";
 
 const response = (message, status) => Response.json({ message }, { status });
 
+// Aynı adresten saatte en fazla 5 talep. Sınır sunucu örneği başınadır (Vercel birden çok örnek açabilir);
+// kesin sınır Vercel Firewall'daki hız kuralıdır. Bu, tek kaynaktan yağan talepleri ve e-posta kotasının tükenmesini yavaşlatır.
+const LIMIT = 5;
+const WINDOW_MS = 60 * 60 * 1000;
+const recent = new Map();
+
+function allowed(ip) {
+  const now = Date.now();
+  const times = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (times.length >= LIMIT) {
+    recent.set(ip, times);
+    return false;
+  }
+  times.push(now);
+  recent.set(ip, times);
+  if (recent.size > 5000) recent.clear();
+  return true;
+}
+
+function clientIp(request) {
+  return request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "bilinmiyor";
+}
+
 function cleanText(value) {
   return typeof value === "string" ? value.trim() : "";
 }
@@ -53,6 +76,10 @@ export async function POST(request) {
   }
 
   if (fields.companyWebsite) return response("Talep gönderilemedi.", 400);
+
+  if (!allowed(clientIp(request))) {
+    return response("Kısa sürede çok fazla talep gönderildi. Bir saat sonra yeniden deneyin ya da bizi arayın.", 429);
+  }
 
   const name = cleanText(fields.name);
   const business = cleanText(fields.business);
